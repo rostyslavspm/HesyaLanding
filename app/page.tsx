@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import Arrival from "@/components/landing/Arrival";
+import Everywhere from "@/components/landing/Everywhere";
+import Journal from "@/components/landing/Journal";
+import LandingFooter from "@/components/landing/LandingFooter";
+import MakerNote from "@/components/landing/MakerNote";
 import Mark from "@/components/landing/Mark";
 import Place from "@/components/landing/Place";
 import Practice from "@/components/landing/Practice";
+import ThePromise from "@/components/landing/Promise";
+import Questions from "@/components/landing/Questions";
+import Sending from "@/components/landing/Sending";
+import Silence from "@/components/landing/Silence";
 import TopBar from "@/components/landing/TopBar";
 import WhereToBegin from "@/components/landing/WhereToBegin";
 import { geist, spectral } from "@/components/landing/fonts";
@@ -57,7 +65,15 @@ export default function Home() {
         </Place>
         <WhereToBegin />
         <Practice />
+        <Silence />
+        <Journal />
+        <Everywhere />
+        <ThePromise />
+        <Questions />
+        <MakerNote />
+        <Sending />
       </main>
+      <LandingFooter />
     </div>
   );
 }

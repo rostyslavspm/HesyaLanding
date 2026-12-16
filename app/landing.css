@@ -71,6 +71,20 @@ body.noise-overlay:has(.landing)::after {
   line-height: 33px;
 }
 
+.landing .lp-meta {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.landing .lp-words {
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 36px;
+}
+
 .landing .lp-label {
   font-family: var(--font-geist), system-ui, sans-serif;
   font-size: 15px;
@@ -484,6 +498,344 @@ li[data-current="true"] .lp-step-screens img {
   transition: opacity var(--duration-between-views) var(--ease-settle);
 }
 
+/* ─── 06b Silence ────────────────────────────────────── */
+.lp-silence {
+  position: relative;
+  height: 100svh;
+}
+
+/* The edges are masks on the photograph itself: no hard cut into the ground. */
+.lp-silence-photo {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(
+    transparent,
+    #000 min(300px, 33.333svh),
+    #000 calc(100% - min(300px, 33.333svh)),
+    transparent
+  );
+}
+
+.lp-silence-photo img,
+.lp-sending-place img {
+  object-fit: cover;
+}
+
+/* ─── 07 Journal ─────────────────────────────────────── */
+.lp-journal {
+  min-height: 900px;
+  padding: 144px var(--page-margin) 108px;
+}
+
+.lp-journal > :is(h2, .lp-body),
+.lp-everywhere > :is(h2, .lp-body) {
+  margin-block-start: 24px;
+}
+
+.lp-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 92px));
+  gap: min(24px, 1.667vw);
+  margin: 66px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing .lp-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 92 / 112;
+  border: 2px solid var(--color-line-outline);
+  border-radius: min(24px, 2.4vw);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-day-name {
+  color: var(--color-ink-secondary);
+  font-size: clamp(11px, 1.667vw, 24px);
+  font-weight: 500;
+}
+
+.lp-day-date {
+  font-size: clamp(15px, 2.361vw, 34px);
+}
+
+.landing .lp-day[data-state="today"] {
+  border: 3px solid var(--color-ink-primary);
+}
+
+.lp-day:is([data-state="planned"], [data-state="ahead"]) {
+  border-style: dashed;
+}
+.lp-day:is([data-state="planned"], [data-state="ahead"]) .lp-day-date {
+  color: var(--color-ink-secondary);
+}
+
+.lp-day[data-state="planned"]::after {
+  content: "";
+  position: absolute;
+  bottom: 8%;
+  width: min(10px, 1vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-ink-primary);
+}
+
+.lp-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px var(--grid-gutter);
+  margin-block-start: 48px;
+}
+
+.landing .lp-entry-meta {
+  margin-block-start: 34px;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 24px;
+  line-height: 31px;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing .lp-entry-words {
+  margin-block-start: 6px;
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 32px;
+  font-style: italic;
+  line-height: 43px;
+}
+
+/* ─── 08 Everywhere and 09 The promise: three columns ── */
+.lp-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-everywhere {
+  padding: 144px var(--page-margin) 96px;
+}
+
+.lp-panels {
+  margin-block-start: 42px;
+}
+
+.lp-panels img {
+  width: 100%;
+  height: auto;
+  margin-block-end: 72px;
+}
+
+.lp-columns .lp-body + .lp-meta {
+  margin-block-start: 15px;
+}
+
+.lp-panels .lp-meta {
+  max-width: 360px;
+}
+
+.lp-promise {
+  position: relative;
+  min-height: 876px;
+  padding: 144px var(--page-margin) 192px;
+  overflow: hidden;
+}
+
+.lp-promise > :not(.lp-beam) {
+  position: relative;
+}
+
+.lp-promise h2 {
+  margin-block-start: 24px;
+}
+
+.lp-promise > .lp-points {
+  margin-block-start: 200px;
+}
+
+.lp-points .lp-meta {
+  max-width: 300px;
+}
+
+/* Left, top and bottom fade out; the right edge meets the screen's. */
+.lp-beam {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: min(990px, 68.75vw, 110svh);
+  mask-image:
+    linear-gradient(to right, transparent, #000 50.3%),
+    linear-gradient(transparent, rgb(0 0 0 / 40%) 21.5%, #000 36%),
+    linear-gradient(#000 54%, transparent);
+  mask-composite: intersect;
+}
+
+.lp-beam img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ─── 10 Questions ───────────────────────────────────── */
+.lp-questions {
+  min-height: 864px;
+  padding: 144px var(--page-margin);
+}
+
+.lp-questions h2 {
+  margin-block-start: 24px;
+}
+
+.lp-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 48px var(--grid-gutter);
+  margin-block-start: 72px;
+}
+
+.landing .lp-answers h3 {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.lp-answers p {
+  max-width: 560px;
+  margin-block-start: 15px;
+}
+
+/* ─── 11 The maker's note ────────────────────────────── */
+/* Column 3 of 12: two columns and two gutters in from the margin. */
+.lp-maker {
+  min-height: 660px;
+  padding: 144px var(--page-margin) 96px
+    calc(var(--page-margin) + (100% - 2 * var(--page-margin)) / 6 + 4px);
+}
+
+.lp-maker > p {
+  max-width: 624px;
+}
+
+.lp-maker > .lp-body {
+  margin-block-start: 24px;
+}
+.lp-maker > .lp-body + .lp-meta {
+  margin-block-start: 36px;
+}
+.lp-maker > .lp-meta + .lp-meta {
+  margin-block-start: 24px;
+}
+
+.landing .lp-manifesto {
+  color: var(--color-ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ─── 12 Sending ─────────────────────────────────────── */
+.lp-sending {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding: var(--bar-height) var(--page-margin) 52px;
+  overflow: hidden;
+}
+
+.lp-sending > :not(.lp-sending-place) {
+  position: relative;
+}
+
+.lp-sending-place {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    transparent,
+    #000 min(300px, 33.333svh),
+    #000 calc(100% - min(240px, 26.667svh)),
+    transparent
+  );
+}
+
+/* R12 at 120%, anchored to the bottom: the bright mist sits under the bar. */
+.lp-sending-place > div {
+  position: absolute;
+  inset: -28% -10% 0;
+}
+
+.lp-sending-place img {
+  object-position: 50% 100%;
+}
+
+/* At most 15% of the ground, only where the words sit. */
+.lp-sending-place::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 35%,
+    color-mix(in srgb, var(--color-surface) 15%, transparent)
+  );
+}
+
+.lp-sending > .lp-words {
+  margin-block-start: 44px;
+}
+.lp-sending > .lp-meta {
+  margin-block-start: 24px;
+}
+
+.lp-sending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-block-start: 28px;
+}
+
+.landing .lp-sending-actions p {
+  font-weight: 400;
+}
+
+/* ─── 13 Footer ──────────────────────────────────────── */
+.lp-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
+  gap: 48px var(--grid-gutter);
+  min-height: 240px;
+  padding: 48px var(--page-margin);
+}
+
+.lp-footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.lp-footer li {
+  display: flex;
+}
+
+.landing .lp-footer a {
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--duration-touch);
+}
+.landing .lp-footer a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
 /* ─── Disclosure (hooks/useDisclosure.ts) ────────────── */
 [data-disclose="waiting"] .lp-disclose {
   opacity: 0;
@@ -500,7 +852,37 @@ li[data-current="true"] .lp-step-screens img {
   --delay: var(--duration-sequence-gap);
 }
 .lp-group-3 {
-  --delay: calc(var(--duration-sequence-gap) * 2);
+  --delay: calc(
+    var(--duration-sequence-gap) * 2 + var(--duration-stagger) * var(--item, 0)
+  );
+}
+.lp-group-4 {
+  --delay: calc(
+    var(--duration-sequence-gap) * 3 + var(--duration-stagger) * var(--item, 0)
+  );
+}
+.lp-group-5 {
+  --delay: calc(
+    var(--duration-sequence-gap) * 3 + var(--duration-ink-per-line)
+  );
+}
+
+/* A photograph arrives by opacity alone, slower than the words. */
+[data-disclose="waiting"] .lp-disclose-place {
+  opacity: 0;
+}
+[data-disclose="shown"] .lp-disclose-place {
+  transition: opacity var(--duration-place-arrival) var(--ease-settle);
+}
+
+/* The person's own words write in once, left to right. */
+[data-disclose="waiting"] .lp-write {
+  clip-path: inset(-20% 100% -20% 0);
+}
+[data-disclose="shown"] .lp-write {
+  clip-path: inset(-20% -5% -20% 0);
+  transition: clip-path var(--duration-ink-per-line) var(--ease-breath)
+    var(--delay, 0ms);
 }
 
 /* The address waits for the stroke to end. */
@@ -609,11 +991,11 @@ li[data-current="true"] .lp-step-screens img {
   }
 
   .lp-step-screens img {
-    transition-delay: var(--duration-touch) !important;
+    transition-delay: var(--duration-touch);
   }
   li[data-current="true"] .lp-step-screens img {
     transition-duration: var(--duration-touch);
-    transition-delay: 0s !important;
+    transition-delay: 0s;
   }
 }
 
@@ -680,6 +1062,23 @@ li[data-current="true"] .lp-step-screens img {
 
 /* ─── Narrower screens ───────────────────────────────── */
 @media (max-width: 899px) {
+  .lp-panels,
+  .lp-points {
+    grid-template-columns: minmax(0, 408px);
+  }
+  .lp-panels img {
+    margin-block-end: 24px;
+  }
+  .lp-maker {
+    padding-inline-start: var(--page-margin);
+  }
+  .lp-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 899px) {
   /* No room to centre the clock between the wordmark and the links. */
   .landing .lp-clock {
     display: none;
@@ -715,8 +1114,38 @@ li[data-current="true"] .lp-step-screens img {
     font-size: 17px;
     line-height: 26px;
   }
-  .lp-where {
+  .lp-where,
+  .lp-journal,
+  .lp-everywhere,
+  .lp-promise,
+  .lp-questions,
+  .lp-maker {
     min-height: 0;
     padding-block: 96px;
+  }
+  .lp-entries,
+  .lp-answers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-week {
+    gap: 6px;
+  }
+  .landing .lp-entry-meta {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .landing .lp-entry-words {
+    font-size: 21px;
+    line-height: 30px;
+  }
+  .landing .lp-words {
+    font-size: 18px;
+    line-height: 30px;
+  }
+  .lp-promise > .lp-points {
+    margin-block-start: 96px;
+  }
+  .lp-beam {
+    width: 100vw;
   }
 }
