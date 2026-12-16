@@ -1,0 +1,64 @@
+/**
+ * Hesya landing v12 tokens, named after the Figma variables in
+ * "Hesya · Color" and "Hesya · Motion" (color/surface → --color-surface).
+ * Components read these; they carry no raw hex or millisecond values.
+ *
+ * `static` keeps every variable in the output, including the ones only
+ * read through var() in app/landing.css.
+ */
+@theme static {
+  /* Color — Night */
+  --color-surface: #00060a;
+  --color-ink-primary: #e4f1f7;
+  --color-ink-secondary: #b1c1c7;
+  --color-ink-placeholder: #85959b;
+  --color-line-outline: #5d6f75;
+
+  /* Light sampled from the photographs, for the washes. Used with an alpha. */
+  --color-light-arrival: rgb(106 145 171);
+  --color-light-screen: rgb(153 168 164);
+  --color-light-ferns: rgb(63 92 82);
+  --color-light-beam: rgb(170 192 217);
+  --color-light-spruce: rgb(93 105 104);
+
+  /* Easing */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+:root {
+  /* web/… and duration/… */
+  --duration-place-arrival: 2800ms;
+  --duration-disclose: 1200ms;
+  --disclose-blur: 12px;
+  --duration-sequence-gap: 600ms;
+  --duration-stagger: 80ms;
+  --duration-stroke: 2400ms;
+  --duration-between-views: 2400ms;
+  --duration-drift: 32000ms;
+  --drift-distance: 1%;
+  --duration-ink-per-line: 1800ms;
+  --duration-touch: 120ms;
+  /* How long the top bar takes to change tone (matches the reference bar). */
+  --duration-bar-tone: 400ms;
+
+  /* Arrival sequence, from page load */
+  --delay-arrival-line-1: 900ms;
+  --delay-arrival-line-2: 1500ms;
+  --delay-arrival-promise: 2100ms;
+  --delay-arrival-bar: 2400ms;
+
+  /* Layout: 12 columns from x 84 at 1440 */
+  --page-margin: clamp(24px, 5.8334vw, 120px);
+  --grid-gutter: 24px;
+  --bar-height: 110px;
+}
+
+/* Dawn: values only. Nothing sets this attribute yet — Night ships alone. */
+[data-world="dawn"] {
+  --color-surface: #fafdfa;
+  --color-ink-primary: #132019;
+  --color-ink-secondary: #344139;
+  --color-ink-placeholder: #5c665f;
+  --color-line-outline: #868f88;
+}

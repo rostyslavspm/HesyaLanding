@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     // for the hero photo and phone screenshots the smaller output is worth
     // it — Vercel caches each optimized size/format once, not per-request.
     formats: ["image/avif", "image/webp"],
+    // 82 is for the landing's photographs; 75 is the default everywhere else.
+    qualities: [75, 82],
   },
   turbopack: {
     root: path.resolve(__dirname),
