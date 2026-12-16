@@ -36,7 +36,8 @@ test("the Arrival recedes behind the Mark, and the bar changes tone", async ({
   await page.locator("#where-title").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(place).toHaveAttribute("data-receded", "true");
-  await expect(bar).toHaveAttribute("data-tone", "ground");
+  // The page ends here for now, so the bar is still over the dimmed Mark.
+  await expect(bar).toHaveAttribute("data-tone", "dimmed");
   await expect(sectionLinks).toHaveCSS("opacity", "1");
 
   await page.evaluate(() => window.scrollTo(0, 0));
