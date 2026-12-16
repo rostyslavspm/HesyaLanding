@@ -2,7 +2,8 @@ import { test, expect } from "@playwright/test";
 
 /**
  * Thin smoke suite. Not visual regression — it covers the stateful logic of
- * the landing: the top bar's tone, the receding place and Reduce Motion.
+ * the landing: the top bar's tone, the receding place, the practice steps and
+ * Reduce Motion.
  */
 
 const ROUTES: { path: string; title: RegExp }[] = [
@@ -36,13 +37,46 @@ test("the Arrival recedes behind the Mark, and the bar changes tone", async ({
   await page.locator("#where-title").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(place).toHaveAttribute("data-receded", "true");
-  // The page ends here for now, so the bar is still over the dimmed Mark.
-  await expect(bar).toHaveAttribute("data-tone", "dimmed");
+  await expect(bar).toHaveAttribute("data-tone", "ground");
   await expect(sectionLinks).toHaveCSS("opacity", "1");
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(place).toHaveAttribute("data-receded", "false");
   await expect(bar).toHaveAttribute("data-tone", "photo");
+});
+
+test("a deep link opens its practice step, and the keyboard walks them", async ({
+  page,
+}) => {
+  await page.goto("/#return");
+
+  const current = page.locator('[aria-current="step"]');
+  await expect(current).toHaveText("15:10 Return");
+  await expect(page.locator(".lp-link[aria-current]")).toHaveText(
+    "The practice"
+  );
+
+  await current.focus();
+  await page.keyboard.press("Tab");
+  await expect(current).toHaveText("18:40 Reflect");
+  await expect(
+    page.getByText("Note what went well, and what you’d do differently.")
+  ).toBeInViewport();
+
+  await page.getByRole("button", { name: "09:00 Declare" }).click();
+  await expect(current).toHaveText("09:00 Declare");
+});
+
+test("a short screen reads the practice as a column", async ({ page }) => {
+  await page.setViewportSize({ width: 720, height: 450 });
+  await page.goto("/");
+
+  for (const line of [
+    "Before the day decides for you, choose what matters.",
+    "Note what went well, and what you’d do differently.",
+  ]) {
+    await expect(page.getByText(line)).not.toHaveCSS("position", "absolute");
+  }
 });
 
 test("with Reduce Motion the page is at rest", async ({ page }) => {
@@ -60,6 +94,8 @@ test("with Reduce Motion the page is at rest", async ({ page }) => {
 
 test("nothing scrolls sideways at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
+  // At rest, so no disclosure is mid-way.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const overflow = await page.evaluate(() => {
     const wide = Array.from(document.querySelectorAll(".landing main *, .lp-bar a"))

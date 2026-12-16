@@ -4,7 +4,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SmoothScroll from "../components/SmoothScroll";
-import MotionShell from "../components/motion/MotionShell";
 import JsonLd, { rootKnowledgeGraph } from "../components/JsonLd";
 
 const inter = Inter({
@@ -114,7 +113,6 @@ export default function RootLayout({
         <JsonLd data={rootKnowledgeGraph} />
       </head>
       <body suppressHydrationWarning className="antialiased noise-overlay overflow-x-hidden">
-        <MotionShell />
         <SmoothScroll>
           <a href="#main" className="skip-link">
             Skip to main content

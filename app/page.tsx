@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Arrival from "@/components/landing/Arrival";
 import Mark from "@/components/landing/Mark";
 import Place from "@/components/landing/Place";
+import Practice from "@/components/landing/Practice";
 import TopBar from "@/components/landing/TopBar";
 import WhereToBegin from "@/components/landing/WhereToBegin";
 import { geist, spectral } from "@/components/landing/fonts";
@@ -55,6 +56,7 @@ export default function Home() {
           <Mark />
         </Place>
         <WhereToBegin />
+        <Practice />
       </main>
     </div>
   );

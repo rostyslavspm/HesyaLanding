@@ -345,6 +345,145 @@ body.noise-overlay:has(.landing)::after {
   margin-block-start: 24px;
 }
 
+/* ─── 03–06 The practice ─────────────────────────────── */
+.lp-practice {
+  --step-length: 80svh;
+  position: relative;
+  height: calc(100svh + 4 * var(--step-length));
+}
+
+/* Where each step begins; also the #declare … #reflect link targets. */
+.lp-practice-anchor {
+  position: absolute;
+  top: calc(var(--index) * var(--step-length));
+  height: 1px;
+  width: 1px;
+}
+
+/* The frames place things at 228 and 204 of 900, on a 12-column grid. */
+.lp-practice-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: min(228px, 25.333svh) var(--page-margin) 0;
+}
+
+.lp-practice ol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: calc(50% - 12px);
+  max-width: 611px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-practice li {
+  display: contents;
+}
+
+.landing .lp-step-name {
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 33px;
+  letter-spacing: 0;
+}
+
+.lp-step-name button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--duration-touch);
+}
+
+.lp-step-name button:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.landing .lp-step-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+li[data-current="true"] .lp-step-name {
+  font-size: clamp(34px, 6vw, 60px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+li[data-current="true"] .lp-step-name button {
+  opacity: 1;
+}
+
+/* Kept for screen readers when its step is not the current one. */
+li[data-current="false"] .lp-step-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+li[data-current="true"] .lp-step-line {
+  animation: lp-touch var(--duration-touch);
+}
+
+@keyframes lp-touch {
+  from {
+    opacity: 0;
+  }
+}
+
+.lp-step-screens {
+  position: absolute;
+  top: min(204px, 22.667svh);
+  inset-inline-start: calc(50% + 12px);
+  display: flex;
+  align-items: flex-start;
+  gap: min(24px, 1.667vw, 2.667svh);
+}
+
+.lp-screen-mac {
+  width: min(300px, 20.833vw, 33.333svh);
+  height: auto;
+}
+
+.lp-screen-phone {
+  width: min(298px, 20.694vw, 33.111svh);
+  height: auto;
+}
+
+/*
+ * The cross-dissolve: the next pair fades in on top while the last one stays
+ * opaque beneath it, so the ground never shows through.
+ */
+.lp-step-screens img {
+  opacity: 0;
+  transition: opacity 0s linear var(--duration-between-views);
+}
+
+li[data-current="true"] .lp-step-screens {
+  z-index: 1;
+}
+
+li[data-current="true"] .lp-step-screens img {
+  opacity: 1;
+  transition: opacity var(--duration-between-views) var(--ease-settle);
+}
+
 /* ─── Disclosure (hooks/useDisclosure.ts) ────────────── */
 [data-disclose="waiting"] .lp-disclose {
   opacity: 0;
@@ -467,6 +606,75 @@ body.noise-overlay:has(.landing)::after {
   .lp-place-join,
   .lp-place-exit {
     transition-duration: var(--duration-touch);
+  }
+
+  .lp-step-screens img {
+    transition-delay: var(--duration-touch) !important;
+  }
+  li[data-current="true"] .lp-step-screens img {
+    transition-duration: var(--duration-touch);
+    transition-delay: 0s !important;
+  }
+}
+
+/*
+ * ─── The practice as a column ─────────────────────────
+ * Narrow or short screens (and 200% zoom) can't hold the pinned stage.
+ * Keep in step with STACKED in components/landing/Practice.tsx.
+ */
+@media (max-width: 599px), (max-height: 599px) {
+  .lp-practice {
+    height: auto;
+    padding-block: 96px;
+  }
+  .lp-practice-anchor {
+    top: calc(var(--index) * 25%);
+    scroll-margin-top: var(--bar-height);
+  }
+  .lp-practice-stage {
+    position: static;
+    height: auto;
+    padding-block: 0;
+  }
+  .lp-practice ol {
+    width: auto;
+    gap: 64px;
+    margin-block-start: 48px;
+  }
+  .lp-practice li {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .lp-practice .lp-step-name,
+  .lp-practice li[data-current] .lp-step-name {
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 42px;
+  }
+  .lp-practice li[data-current] .lp-step-name button {
+    opacity: 1;
+  }
+  .lp-practice li[data-current] .lp-step-line {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    animation: none;
+  }
+  .lp-step-screens {
+    position: static;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .lp-practice .lp-screen-mac,
+  .lp-practice .lp-screen-phone {
+    width: min(298px, calc((100vw - 2 * var(--page-margin) - 12px) / 2));
+  }
+  .lp-practice li .lp-step-screens img {
+    opacity: 1;
+    transition: none;
   }
 }
 
