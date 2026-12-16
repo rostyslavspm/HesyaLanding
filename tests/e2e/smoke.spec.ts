@@ -34,8 +34,7 @@ test("the Arrival recedes behind the Mark, and the bar changes tone", async ({
   await expect(place).toHaveAttribute("data-receded", "false");
   await expect(sectionLinks).toHaveCSS("opacity", "0");
 
-  await page.locator("#where-title").scrollIntoViewIfNeeded();
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.locator("#questions").evaluate((el) => el.scrollIntoView());
   await expect(place).toHaveAttribute("data-receded", "true");
   await expect(bar).toHaveAttribute("data-tone", "ground");
   await expect(sectionLinks).toHaveCSS("opacity", "1");
@@ -79,6 +78,18 @@ test("a short screen reads the practice as a column", async ({ page }) => {
   }
 });
 
+test("Questions is marked in the bar, and every answer is open", async ({
+  page,
+}) => {
+  await page.goto("/#questions");
+
+  await expect(page.locator(".lp-link[aria-current]")).toHaveText("Questions");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(10);
+  await expect(
+    page.getByText("Yes. No ads, no subscriptions, no in-app purchases.")
+  ).toBeVisible();
+});
+
 test("with Reduce Motion the page is at rest", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -99,7 +110,13 @@ test("nothing scrolls sideways at 320 px", async ({ page }) => {
   await page.goto("/");
   const overflow = await page.evaluate(() => {
     const wide = Array.from(document.querySelectorAll(".landing main *, .lp-bar a"))
-      .filter((element) => !element.closest(".lp-place-layer, .e-mark"))
+      // Photographs are meant to run past the edge; their boxes clip them.
+      .filter(
+        (element) =>
+          !element.closest(
+            ".lp-place-layer, .lp-sending-place, .lp-beam, .e-mark"
+          )
+      )
       .filter((element) => {
         const { left, right } = element.getBoundingClientRect();
         return right > window.innerWidth + 0.5 || left < -0.5;

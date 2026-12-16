@@ -63,3 +63,132 @@ export const practice = {
     },
   ],
 } as const;
+
+export const journal = {
+  label: "Journal",
+  statement: "Learn your own rhythm.",
+  benefit:
+    "Look back over your sessions to see what helps you keep your intent, and what pulls you away.",
+  week: [
+    { day: "Sat", date: "11", state: "past" },
+    { day: "Sun", date: "12", state: "past" },
+    { day: "Mon", date: "13", state: "today" },
+    { day: "Tue", date: "14", state: "planned" },
+    { day: "Wed", date: "15", state: "ahead" },
+    { day: "Thu", date: "16", state: "ahead" },
+    { day: "Fri", date: "17", state: "ahead" },
+  ],
+  today: {
+    label: "Today",
+    meta: "09:45 · 48 min · Focused · note",
+    words: "Outline the three arguments",
+    note: "Mornings hold better than evenings.",
+  },
+  ahead: {
+    label: "Ahead",
+    meta: "Tomorrow · 9:00 · planned",
+    words: "Write the first draft of the proposal",
+  },
+} as const;
+
+export const everywhere = {
+  label: "Everywhere",
+  statement: "On your iPhone and your Mac.",
+  benefit:
+    "Begin a session on one, carry it on the other. Your intent stays in view wherever you work.",
+  panels: [
+    {
+      image: "window-lock",
+      title: "Lock Screen",
+      line: "While a session runs, your intent and its time stay on your iPhone’s Lock Screen.",
+      alt: "Hesya on the iPhone Lock Screen during a session",
+    },
+    {
+      image: "window-menubar",
+      title: "Menu bar",
+      line: "On your Mac, Hesya sits beside the clock, one click from today’s intent.",
+      alt: "Hesya in the Mac menu bar during a session",
+    },
+    {
+      image: "window-sync",
+      title: "In sync",
+      line: "Sessions travel privately between your own devices, through your own iCloud. No account.",
+      alt: "A session shown on Mac, synced from iPhone",
+    },
+  ],
+} as const;
+
+export const promise = {
+  label: "The promise",
+  monument: ["The choice", "stays yours."],
+  points: [
+    { title: "No account.", line: "Open it and begin. Nothing to sign up for." },
+    {
+      title: "Private by design.",
+      line: "Sessions sync privately between your own devices, through your own iCloud.",
+    },
+    {
+      title: "No streaks, no scores.",
+      line: "The practice is the point. Nothing counts against you.",
+    },
+  ],
+} as const;
+
+export const questions = {
+  label: "Questions",
+  statement: "What people ask.",
+  items: [
+    {
+      question: "Is it free?",
+      answer: "Yes. No ads, no subscriptions, no in-app purchases.",
+    },
+    {
+      question: "Does it block apps?",
+      answer:
+        "It pauses you before you open the apps you choose, then lets you decide.",
+    },
+    {
+      question: "Which permissions does it need?",
+      answer:
+        "Screen Time access is optional, and only for the gentle reminder when your attention drifts. Apple tells Hesya that a moment came, never which app you opened or what you did there.",
+    },
+    {
+      question: "Where do my words go?",
+      answer:
+        "On your devices, and in your own private, end-to-end encrypted iCloud. No account, and we never see them.",
+    },
+    {
+      question: "What if I skip a day?",
+      answer:
+        "Nothing happens. There is no streak to break; tomorrow begins with a minute of your own.",
+    },
+    {
+      question: "Which devices?",
+      answer: "iPhone on iOS 26.0 or later, and Mac on macOS 26.0 or later",
+    },
+  ],
+} as const;
+
+export const maker = {
+  label: "A note from the maker",
+  note: "I caught myself overwhelmed by everything the world asks of me at the same time, and went looking for a tool that could help. Most of the apps built for focus turned out to revolve around cutting down social media or blocking distractions, which treats attention as something to be fenced in. I wanted something that helps me develop agency over my attention. Hesya is my attempt to build it, and to find out whether it can be done without becoming one more thing to manage.",
+  signature: "Ros, maker of Hesya",
+  link: "Read the manifesto",
+} as const;
+
+export const sending = {
+  monument: ["Go well.", "Your day is waiting for you."],
+  words: "Tomorrow begins with a minute of your own.",
+  note: "Free · No account needed",
+  mac: "Mac app coming soon",
+} as const;
+
+export const footer = {
+  wordmark: "Hesya",
+  links: [
+    { label: "Manifesto", href: "/manifesto" },
+    { label: "Privacy", href: "/privacy" },
+    { label: "Support · support@hesya.app", href: "/support" },
+  ],
+  care: ["Made with care.", "© 2026 Hesya"],
+} as const;
