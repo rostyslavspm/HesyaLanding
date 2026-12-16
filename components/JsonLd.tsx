@@ -1,4 +1,5 @@
 import React from "react";
+import { URLS } from "@/lib/design-system";
 
 interface JsonLdProps {
   data: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -58,7 +59,7 @@ export const rootKnowledgeGraph = {
         "@id": AUTHOR_ID,
       },
       sameAs: [
-        "https://apps.apple.com/app/hesya/id6744040718",
+        URLS.appStore,
       ],
     },
     {
@@ -75,8 +76,8 @@ export const rootKnowledgeGraph = {
       operatingSystem: "iOS 17.0 or later",
       applicationCategory: "LifestyleApplication",
       applicationSubCategory: "Mindful Focus & Productivity",
-      downloadUrl: "https://apps.apple.com/app/hesya/id6744040718",
-      installUrl: "https://apps.apple.com/app/hesya/id6744040718",
+      downloadUrl: URLS.appStore,
+      installUrl: URLS.appStore,
       isAccessibleForFree: true,
       offers: {
         "@type": "Offer",
