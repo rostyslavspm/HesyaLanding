@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import MarketingChrome from "../components/MarketingChrome";
-import Footer from "../components/Footer";
-import HeroSection from "../components/sections/HeroSection";
-import FeatureSuite from "../components/sections/FeatureSuite";
-import RecognitionSection from "../components/sections/RecognitionSection";
-import ManifestoTeaser from "../components/sections/ManifestoTeaser";
-import DownloadSection from "../components/sections/DownloadSection";
+import type { Metadata, Viewport } from "next";
+import Arrival from "@/components/landing/Arrival";
+import Mark from "@/components/landing/Mark";
+import Place from "@/components/landing/Place";
+import TopBar from "@/components/landing/TopBar";
+import WhereToBegin from "@/components/landing/WhereToBegin";
+import { geist, spectral } from "@/components/landing/fonts";
+import "./landing.css";
 
 export const metadata: Metadata = {
   title: "Hesya — Mindful Focus & Intention Tracker for iPhone",
@@ -39,18 +39,23 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#00060a", // --color-surface
+};
+
 export default function Home() {
   return (
-    <>
-      <MarketingChrome variant="dark" />
-      <main id="main" aria-label="Hesya landing page">
-        <HeroSection />
-        <RecognitionSection />
-        <FeatureSuite />
-        <ManifestoTeaser />
-        <DownloadSection />
+    <div className={`landing ${spectral.variable} ${geist.variable}`}>
+      <TopBar />
+      <main id="main">
+        <Place>
+          <Arrival />
+          <Mark />
+        </Place>
+        <WhereToBegin />
       </main>
-      <Footer />
-    </>
+    </div>
   );
 }

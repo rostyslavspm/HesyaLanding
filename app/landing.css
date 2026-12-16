@@ -1,0 +1,514 @@
+/**
+ * The v12 landing. Everything is scoped to .landing so the other routes keep
+ * their own styles. Sizes are the 1440 × 900 frames.
+ */
+
+/* Night: dark scrollbar and form controls. */
+html:has(.landing) {
+  color-scheme: dark;
+}
+
+/* The site-wide grain would sit over the photographs. */
+body:has(.landing) {
+  background: var(--color-surface);
+}
+body.noise-overlay:has(.landing)::after {
+  display: none;
+}
+
+.landing {
+  background: var(--color-surface);
+  color: var(--color-ink-primary);
+  /* The ē's stroke: the outline first, the macron in the last part. */
+  --e-macron: 500ms;
+  --e-lead: 300ms;
+}
+
+.landing ::selection {
+  background: var(--color-ink-primary);
+  color: var(--color-surface);
+}
+
+.landing :focus-visible {
+  outline: 3px solid var(--color-ink-primary);
+  outline-offset: 1.5px;
+}
+
+/* ─── Type (Figma text styles web/…) ─────────────────── */
+.landing .lp-monument,
+.landing .lp-statement,
+.landing .lp-address,
+.landing .lp-body {
+  font-family: var(--font-spectral), Georgia, serif;
+  text-wrap: wrap;
+}
+
+.landing .lp-monument {
+  font-size: clamp(44px, 9vw, 96px);
+  font-weight: 300;
+  line-height: 1.0208;
+  letter-spacing: -0.02em;
+}
+
+.landing .lp-statement {
+  font-size: clamp(34px, 6vw, 60px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.landing .lp-address {
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 48px;
+  letter-spacing: 0;
+}
+
+.landing .lp-body {
+  max-width: 640px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 33px;
+}
+
+.landing .lp-label {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.landing .lp-quiet {
+  color: var(--color-ink-secondary);
+}
+
+.lp-monument > span,
+.lp-statement > span {
+  display: block;
+}
+
+.lp-badge {
+  display: block;
+  flex: none;
+  border-radius: 8px;
+}
+
+/* ─── Top bar ────────────────────────────────────────── */
+.lp-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--bar-height);
+  pointer-events: none;
+}
+
+/* The mist under the bar, over photographs only. No edge, no blur. */
+.lp-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-surface) 15%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--duration-bar-tone) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lp-bar[data-tone="photo"]::before {
+  opacity: 1;
+}
+
+.lp-bar nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline: max(16px, calc(var(--page-margin) - 20px));
+}
+
+.lp-wordmark,
+.lp-links {
+  pointer-events: auto;
+}
+
+.lp-wordmark {
+  display: block;
+  border-radius: 4px;
+}
+
+.landing .lp-clock {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-secondary);
+}
+
+.lp-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.lp-links ul {
+  display: flex;
+  gap: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The Arrival has no section links; they appear from the Mark on. */
+.lp-bar[data-arrival="true"] .lp-links ul:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lp-links ul {
+  transition: opacity var(--duration-bar-tone) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.landing .lp-link {
+  color: var(--color-ink-secondary);
+  opacity: 0.7;
+  white-space: nowrap;
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  transition:
+    opacity var(--duration-touch),
+    text-decoration-color var(--duration-touch),
+    color var(--duration-bar-tone) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Over the dimmed place, full strength as in the Figma frame: at 0.7 the
+   brightest pixel behind them drops below 4.5:1. */
+.landing .lp-bar[data-tone="dimmed"] .lp-link {
+  opacity: 1;
+}
+
+.landing .lp-bar[data-tone="photo"] .lp-link {
+  color: var(--color-ink-primary);
+  opacity: 1;
+}
+
+.landing .lp-link[aria-current],
+.landing .lp-link:is(:hover, :focus-visible) {
+  opacity: 1;
+  text-decoration-color: currentColor;
+}
+
+.landing .lp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 23px;
+  border: 1px solid var(--color-ink-primary);
+  border-radius: 999px;
+  color: var(--color-ink-primary);
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--duration-touch);
+}
+
+.landing .lp-pill:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* ─── The place: Arrival and Mark ────────────────────── */
+.lp-place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lp-place-layer {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.lp-place > section {
+  position: relative;
+  min-height: 100svh;
+}
+
+.lp-place > :nth-child(2) {
+  grid-area: 1 / 1;
+}
+
+.lp-place > :nth-child(3) {
+  grid-area: 2 / 1;
+}
+
+/* Wider than the frame, as in Figma, which also hides the drift's edge. */
+.lp-place-photo {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -6.8% -4.1%;
+}
+
+.lp-place-photo img {
+  object-fit: cover;
+}
+
+.lp-place-dim,
+.lp-place-join,
+.lp-place-exit {
+  position: absolute;
+  inset-inline: 0;
+  transition: opacity var(--duration-between-views) var(--ease-settle);
+}
+
+.lp-place-dim {
+  inset-block: 0;
+  background: var(--color-surface);
+  opacity: 0;
+}
+
+.lp-place-join {
+  top: 0;
+  height: 240px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-surface) 50%, transparent),
+    transparent
+  );
+  opacity: 0;
+}
+
+.lp-place-exit {
+  bottom: 0;
+  height: 300px;
+  background: linear-gradient(transparent, var(--color-surface));
+  opacity: 0.8;
+}
+
+/* 0.62 of the ground over the photograph leaves it at 38%. */
+.lp-place[data-receded="true"] .lp-place-dim {
+  opacity: 0.62;
+}
+.lp-place[data-receded="true"] :is(.lp-place-join, .lp-place-exit) {
+  opacity: 1;
+}
+
+.lp-arrival {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--bar-height) var(--page-margin) 48px;
+}
+
+.lp-arrival-benefit {
+  margin-block-start: 44px;
+}
+
+.lp-arrival-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-block-start: 34px;
+}
+
+.landing .lp-arrival-actions p {
+  font-weight: 400;
+}
+
+.lp-mark {
+  display: flex;
+  flex-direction: column;
+  padding: max(var(--bar-height), 25.33svh) var(--page-margin) 64px;
+}
+
+.lp-mark .e-mark {
+  width: min(517px, 100%, 57.44svh);
+  height: auto;
+  flex: none;
+}
+
+.lp-mark .lp-address {
+  margin-block-start: 60px;
+}
+
+/* ─── 02 Where to begin ──────────────────────────────── */
+.lp-where {
+  min-height: 612px;
+  padding: 144px var(--page-margin) 121px;
+}
+
+.lp-where > * + * {
+  margin-block-start: 24px;
+}
+
+/* ─── Disclosure (hooks/useDisclosure.ts) ────────────── */
+[data-disclose="waiting"] .lp-disclose {
+  opacity: 0;
+  filter: blur(var(--disclose-blur));
+}
+
+[data-disclose="shown"] .lp-disclose {
+  transition:
+    opacity var(--duration-disclose) var(--ease-settle) var(--delay, 0ms),
+    filter var(--duration-disclose) var(--ease-settle) var(--delay, 0ms);
+}
+
+.lp-group-2 {
+  --delay: var(--duration-sequence-gap);
+}
+.lp-group-3 {
+  --delay: calc(var(--duration-sequence-gap) * 2);
+}
+
+/* The address waits for the stroke to end. */
+.lp-mark .lp-disclose {
+  --delay: calc(var(--e-lead) + var(--duration-stroke));
+}
+
+/* ─── The ē ──────────────────────────────────────────── */
+.e-mark {
+  overflow: visible;
+  color: var(--color-ink-primary);
+}
+
+.e-pen {
+  stroke-dasharray: 1;
+}
+
+.e-macron {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+[data-disclose="waiting"] .e-pen {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+[data-disclose="waiting"] .e-macron {
+  transform: scaleX(0);
+}
+[data-disclose="waiting"] .e-whole {
+  opacity: 0;
+}
+
+[data-disclose="shown"] .e-pen {
+  transition:
+    stroke-dashoffset calc(var(--duration-stroke) - var(--e-macron))
+      var(--ease-breath) var(--e-lead),
+    opacity 0s var(--e-lead);
+}
+[data-disclose="shown"] .e-macron {
+  transition: transform var(--e-macron) var(--ease-breath)
+    calc(var(--e-lead) + var(--duration-stroke) - var(--e-macron));
+}
+[data-disclose="shown"] .e-whole {
+  transition: opacity var(--duration-touch) linear
+    calc(var(--e-lead) + var(--duration-stroke));
+}
+
+/* ─── Arrival sequence ───────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-arrive {
+    animation: lp-settle var(--duration-disclose) var(--ease-settle) both;
+  }
+  .lp-arrive-1 {
+    animation-delay: var(--delay-arrival-line-1);
+  }
+  .lp-arrive-2 {
+    animation-delay: var(--delay-arrival-line-2);
+  }
+  .lp-arrive-3 {
+    animation-delay: var(--delay-arrival-promise);
+  }
+  .lp-arrive-bar {
+    animation-delay: var(--delay-arrival-bar);
+  }
+  .lp-arrive-bar-late {
+    animation-delay: calc(
+      var(--delay-arrival-bar) + var(--duration-stagger)
+    );
+  }
+
+  /* The photograph fades in, then travels 1% to the left, once. */
+  .lp-place-photo {
+    animation:
+      lp-place var(--duration-place-arrival) var(--ease-settle) both,
+      lp-drift var(--duration-drift) var(--ease-breath)
+        var(--duration-place-arrival) both;
+  }
+}
+
+@keyframes lp-settle {
+  from {
+    opacity: 0;
+    filter: blur(var(--disclose-blur));
+  }
+}
+
+@keyframes lp-place {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lp-drift {
+  to {
+    translate: calc(var(--drift-distance) * -1) 0;
+  }
+}
+
+/* Reduce Motion: the place recedes by a short cross-fade, nothing else moves. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-place-dim,
+  .lp-place-join,
+  .lp-place-exit {
+    transition-duration: var(--duration-touch);
+  }
+}
+
+/* ─── Narrower screens ───────────────────────────────── */
+@media (max-width: 899px) {
+  /* No room to centre the clock between the wordmark and the links. */
+  .landing .lp-clock {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .lp-links,
+  .lp-links ul {
+    gap: 16px;
+  }
+  .lp-links ul {
+    display: none;
+  }
+  .lp-place-photo {
+    inset-inline: 0;
+  }
+  .lp-place-photo img {
+    object-position: 45% 50%;
+  }
+  .landing .lp-monument {
+    line-height: 1.0455;
+  }
+  .landing .lp-statement {
+    line-height: 1.2353;
+    letter-spacing: -0.015em;
+  }
+  .landing .lp-address {
+    font-size: 24px;
+    line-height: 34px;
+  }
+  .landing .lp-body {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .lp-where {
+    min-height: 0;
+    padding-block: 96px;
+  }
+}
