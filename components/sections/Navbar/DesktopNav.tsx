@@ -8,7 +8,7 @@ type DesktopNavProps = {
 };
 
 const LINKS = [
-  { href: "/#features", label: "Features" },
+  { href: "/#practice", label: "The practice" },
   { href: "/manifesto", label: "Philosophy" },
   { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },

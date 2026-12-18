@@ -11,7 +11,7 @@ export default function Questions() {
     <section
       ref={ref}
       id="questions"
-      className="lp-questions"
+      className="lp-questions lp-wash lp-grain"
       aria-labelledby="questions-title"
     >
       <p className="lp-label lp-quiet lp-disclose">{questions.label}</p>

@@ -125,3 +125,36 @@ test("nothing scrolls sideways at 320 px", async ({ page }) => {
   });
   expect(overflow).toEqual([]);
 });
+
+test("the Download pill opens a panel with the QR code, Escape closes it and focus returns", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const pill = page.getByRole("link", { name: "Download", exact: true }).first();
+  await pill.click();
+
+  const panel = page.getByRole("dialog", { name: "Get Hesya on your iPhone" });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("img", { name: /QR code/ })).toBeVisible();
+  await expect(panel.getByText("Point your iPhone camera here.")).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(pill).toBeFocused();
+});
+
+test("a phone gets the App Store link instead of a panel", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const pill = page.getByRole("link", { name: "Download", exact: true }).first();
+  await expect(pill).toHaveAttribute("href", /apps\.apple\.com/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the skip link is the first stop and reaches the main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+});

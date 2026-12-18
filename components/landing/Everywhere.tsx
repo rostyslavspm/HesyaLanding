@@ -9,7 +9,7 @@ export default function Everywhere() {
   const ref = useDisclosure<HTMLElement>();
 
   return (
-    <section ref={ref} className="lp-everywhere" aria-labelledby="everywhere-title">
+    <section ref={ref} className="lp-everywhere lp-wash lp-grain" aria-labelledby="everywhere-title">
       <p className="lp-label lp-quiet lp-disclose">{everywhere.label}</p>
       <h2 id="everywhere-title" className="lp-statement lp-disclose lp-group-2">
         {everywhere.statement}

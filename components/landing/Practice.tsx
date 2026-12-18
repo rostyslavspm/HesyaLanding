@@ -56,7 +56,7 @@ export default function Practice() {
         />
       ))}
 
-      <div className="lp-practice-stage">
+      <div className="lp-practice-stage lp-wash lp-grain">
         <h2 id="practice-title" className="lp-label lp-quiet lp-disclose">
           {practice.label}
         </h2>

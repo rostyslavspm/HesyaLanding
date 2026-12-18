@@ -77,7 +77,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       });
       return () => cancelAnimationFrame(id);
     }
-    // Hash targets (/#features) are scrolled by the feature-suite logic.
+    // Hash targets (/#practice) are handled by the landing.
     if (!window.location.hash) {
       lenis.scrollTo(0, { immediate: true, force: true });
     } else {
