@@ -134,6 +134,17 @@ body.noise-overlay:has(.landing)::after {
   opacity: 1;
 }
 
+/* Over the ground, page text scrolls behind the bar's own text. The bar stays
+   transparent at rest; this fades what passes beneath it into the ground. */
+.lp-bar[data-tone="ground"]::before {
+  height: 170px;
+  background: linear-gradient(
+    var(--color-surface) 60%,
+    transparent
+  );
+  opacity: 1;
+}
+
 .lp-bar nav {
   position: relative;
   display: flex;
@@ -187,6 +198,10 @@ body.noise-overlay:has(.landing)::after {
 }
 
 .landing .lp-link {
+  display: inline-block;
+  /* A 39px hit area on a 19px line, with no change to the layout. */
+  padding-block: 10px;
+  margin-block: -10px;
   color: var(--color-ink-secondary);
   opacity: 0.7;
   white-space: nowrap;
@@ -910,6 +925,9 @@ li[data-current="true"] .lp-step-screens img {
 }
 
 .landing .lp-manifesto {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
   color: var(--color-ink-primary);
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -1373,7 +1391,7 @@ li[data-current="true"] .lp-step-screens img {
   font-family: var(--font-spectral), Georgia, serif;
   font-size: 34px;
   font-weight: 300;
-  line-height: 44px;
+  line-height: 48px;
   letter-spacing: -0.01em;
 }
 

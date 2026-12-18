@@ -1,51 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Cormorant_Garamond, Newsreader, Jost } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./landing.css";
 import SmoothScroll from "../components/SmoothScroll";
 import JsonLd, { rootKnowledgeGraph } from "../components/JsonLd";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-// The app's own face — Light for the live in-phone hero timer, Regular for
-// CTA buttons styled after the app's real `figmaPrimaryButton`.
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  variable: "--font-app",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-body",
-  display: "swap",
-});
+import { geist, spectral } from "../components/landing/fonts";
 
 export const metadata: Metadata = {
   title: "Hesya: Return to what matters",
   description:
-    "A calm iPhone companion: name one intention, notice when attention drifts, and return without guilt. Free, private, no accounts.",
+    "A calm companion for iPhone and Mac: name one intention, notice when attention drifts, and return without guilt. Free, private, no accounts.",
   keywords: [
     "Hesya",
     "Hesya app",
-    "iPhone focus app",
+    "iPhone and Mac focus app",
     "intention tracker",
     "mindful focus companion",
     "Screen Time drift cues",
@@ -66,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hesya: Return to what matters",
     description:
-      "A calm iPhone companion: name one intention, notice when attention drifts, and return without guilt. Free, private, no accounts.",
+      "A calm companion for iPhone and Mac: name one intention, notice when attention drifts, and return without guilt. Free, private, no accounts.",
     url: "https://hesya.app",
     siteName: "Hesya",
     locale: "en_US",
@@ -84,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Hesya: Return to what matters",
     description:
-      "A calm iPhone companion: name one intention, notice when attention drifts, and return without guilt. Free, private, no accounts.",
+      "A calm companion for iPhone and Mac: name one intention, notice when attention drifts, and return without guilt. Free, private, no accounts.",
     images: ["/opengraph-image"],
   },
   icons: {
@@ -108,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorantGaramond.variable} ${newsreader.variable} ${jost.variable}`}
+      className={`${spectral.variable} ${geist.variable}`}
     >
       <head>
         <JsonLd data={rootKnowledgeGraph} />
