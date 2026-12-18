@@ -18,6 +18,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/practice`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...["declare", "focus", "return", "reflect"].map((step) => ({
+      url: `${baseUrl}/practice/${step}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    {
       url: `${baseUrl}/support`,
       lastModified,
       changeFrequency: "weekly",

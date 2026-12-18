@@ -11,6 +11,11 @@ const ROUTES: { path: string; title: RegExp }[] = [
   { path: "/manifesto", title: /Hesya/i },
   { path: "/support", title: /Hesya/i },
   { path: "/privacy", title: /Hesya/i },
+  { path: "/practice", title: /Hesya/i },
+  { path: "/practice/declare", title: /Declare/ },
+  { path: "/practice/focus", title: /Focus/ },
+  { path: "/practice/return", title: /Return/ },
+  { path: "/practice/reflect", title: /Reflect/ },
 ];
 
 for (const { path, title } of ROUTES) {
@@ -236,4 +241,58 @@ test("the landing offers both stores and no longer says the Mac app is coming", 
   await expect(page.getByText("Free · iPhone and Mac")).toBeVisible();
   await expect(page.getByText(/coming soon/i)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Download on the Mac App Store" })).toHaveCount(2);
+});
+
+test("the practice page gives each step research, its use and its limits, with linked sources", async ({
+  page,
+}) => {
+  await page.goto("/practice");
+  await expect(page.locator("h1")).toHaveCount(1);
+  for (const title of ["Deciding in advance.", "Committing attention.", "Noticing the drift.", "Looking back."]) {
+    await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
+  }
+  await expect(page.getByRole("heading", { name: "The honest limits" })).toHaveCount(4);
+  const sources = page.locator(".lp-sources a");
+  expect(await sources.count()).toBeGreaterThanOrEqual(7);
+  for (const href of await sources.evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href))) {
+    expect(href).toMatch(/^https:\/\/doi\.org\//);
+  }
+  await expect(page.getByRole("link", { name: /Return in practice/ })).toHaveAttribute("href", "/practice/return");
+});
+
+test("a practice step reads in order and leads to the next one", async ({ page }) => {
+  await page.goto("/practice/reflect");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: "Look back, and see how far you came." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Tomorrow" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Declare/ }).last()).toHaveAttribute("href", "/practice/declare");
+  await expect(page.getByRole("link", { name: /The research behind reflecting/ })).toHaveAttribute(
+    "href",
+    "/practice#reflect"
+  );
+  await expect(page.getByRole("link", { name: "Download on the Mac App Store" })).toHaveCount(1);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("an unknown practice step is a 404", async ({ page }) => {
+  const response = await page.goto("/practice/nothing");
+  expect(response?.status()).toBe(404);
+});
+
+test("no page ships bracketed placeholder text", async ({ page }) => {
+  for (const path of ["/", "/manifesto", "/support", "/practice", "/practice/declare", "/practice/focus", "/practice/return", "/practice/reflect"]) {
+    await page.goto(path);
+    const text = await page.locator("main").innerText();
+    expect(text, path).not.toMatch(/\[(Draft|One|What|Placeholder|full citations)/);
+  }
+});
+
+test("practice pages hold at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/practice", "/practice/declare", "/practice/return"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
 });
