@@ -1464,6 +1464,8 @@ li[data-current="true"] .lp-step-screens img {
 
 .landing .lp-arrow {
   display: inline-flex;
+  align-items: center;
+  height: 24px;
   gap: 8px;
   color: var(--color-ink-primary);
   text-decoration: underline transparent;
@@ -1480,6 +1482,157 @@ li[data-current="true"] .lp-step-screens img {
   .lp-bar[data-variant="page"] .lp-clock,
   .lp-bar[data-variant="page"] .lp-links ul {
     display: none;
+  }
+}
+
+/* Support */
+.lp-faq {
+  padding-inline: var(--page-margin);
+}
+
+.lp-faq > section + section {
+  margin-block-start: 96px;
+}
+
+.lp-faqcols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px var(--grid-gutter);
+  margin-block-start: 24px;
+  align-items: start;
+}
+
+.lp-faqitem {
+  max-width: 560px;
+}
+
+.landing .lp-faqitem h3 {
+  font-weight: 400;
+}
+
+.lp-faqitem p {
+  margin-block-start: 15px;
+}
+
+.lp-help {
+  padding: 144px var(--page-margin);
+}
+
+.lp-help > .lp-statement {
+  margin-block-start: 24px;
+}
+
+.lp-help > .lp-arrow {
+  margin-block-start: 24px;
+}
+
+.lp-faq {
+  padding-block: 144px;
+}
+
+/* Privacy */
+.lp-dated {
+  margin-block-start: 24px;
+}
+
+.lp-policy {
+  padding: 0 var(--page-margin) 144px;
+}
+
+.lp-policy > div > section + section {
+  margin-block-start: 96px;
+}
+
+.lp-policy section > * {
+  max-width: 640px;
+}
+
+.lp-policy section > * + * {
+  margin-block-start: 24px;
+}
+
+.lp-policy p,
+.lp-policy li {
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 21px;
+  line-height: 33px;
+  color: var(--color-ink-secondary);
+  text-wrap: wrap;
+}
+
+.lp-policy strong {
+  font-weight: 400;
+  color: var(--color-ink-primary);
+}
+
+.lp-policy .lp-ink,
+.lp-policy h3 {
+  color: var(--color-ink-primary);
+}
+
+.lp-policy h3 {
+  font: 400 21px/33px var(--font-spectral), Georgia, serif;
+}
+
+.lp-plain {
+  display: grid;
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-plain > li + li {
+  margin: 0;
+}
+
+/* "What can leave your device": a table in three columns, read row by row. */
+.lp-policy section > .lp-flow {
+  max-width: none;
+  margin-block-start: 48px;
+}
+
+.lp-flow h3 + dl {
+  margin-block-start: 24px;
+}
+
+.lp-flow dl {
+  display: grid;
+  gap: 12px;
+}
+
+.lp-flow dl > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--grid-gutter);
+}
+
+.lp-flow dd {
+  grid-column: 2 / span 2;
+  max-width: 560px;
+}
+
+.lp-flow dt {
+  grid-column: 1;
+}
+
+.landing .lp-inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 899px) {
+  .lp-faqcols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-flow dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .lp-flow dd {
+    grid-column: 1;
   }
 }
 

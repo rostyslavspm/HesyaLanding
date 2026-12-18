@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
-import MarketingChrome from "../../components/MarketingChrome";
-import Footer from "../../components/Footer";
+import PageShell from "@/components/landing/PageShell";
+import PageTitle from "@/components/landing/PageTitle";
 import JsonLd, { createBreadcrumbs, WEBSITE_ID } from "../../components/JsonLd";
-import { LAYOUT_CLASS, TYPE } from "@/lib/design-system";
 
 const PRIVACY_DESCRIPTION =
   "Your words and history stay on your devices. No accounts, no advertising, no tracking; anonymous usage counts only if you turn them on.";
@@ -55,14 +53,10 @@ const privacyBreadcrumbs = createBreadcrumbs([
 ]);
 
 const SUPPORT_EMAIL = (
-  <a href="mailto:support@hesya.app" className={TYPE.linkAccent}>
+  <a href="mailto:support@hesya.app" className="lp-inline-link">
     support@hesya.app
   </a>
 );
-
-/** The page's emphasis box (elevated surface), used for the encrypted-words note. */
-const EMPHASIS_BOX =
-  "rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--color-abyss-elevated)] p-6";
 
 /** The seven columns of the policy's "What can leave your device" table. */
 const DATA_FLOW_FIELDS = [
@@ -135,31 +129,35 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={[privacyPageJsonLd, privacyBreadcrumbs]} />
-      <MarketingChrome variant="dark" />
-      <main id="main" className="min-h-[100dvh] bg-[var(--color-abyss)] text-[var(--color-silver)] py-32 px-6" aria-label="Privacy policy">
-        <div className={LAYOUT_CLASS.prose}>
-          <Link href="/" className={`${TYPE.pageBack} mb-12`}>
-            &larr; Back to Hesya
-          </Link>
+      <PageShell
+        washes={[
+          [520, 96, 1100, 520],
+          [-380, 1100, 1180, 620],
+          [620, 2700, 1180, 620],
+          [-380, 4300, 1180, 620],
+          [620, 5900, 1180, 620],
+          [-380, 7500, 1180, 620],
+        ]}
+      >
+        <PageTitle
+          label="Privacy"
+          title="Your words and history stay on your devices."
+          intro="No accounts, no advertising, no tracking. Anonymous usage counts only if you turn them on."
+        >
+          <p className="lp-meta lp-quiet lp-dated">Last updated November 16, 2026</p>
+        </PageTitle>
 
-          <div className="mb-16">
-            <h1 className={`${TYPE.editorialItalic} mb-4 text-[var(--color-silver)]`}>
-              Privacy Policy
-            </h1>
-            <p className={TYPE.proseMuted}>Last updated: November 16, 2026</p>
-          </div>
-
-          <div className="text-prose-stack space-y-12">
+        <article className="lp-policy">
+          <div>
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Who we are</h2>
-              <p className="mb-4">
+              <h2 className="lp-label lp-quiet">Who we are</h2>
+              <p>
                 Hesya is made by Rostyslav Slobodianiuk, an individual developer
                 based in the Netherlands.
-                <br />
+              </p>
+              <p>
                 Contact address: Nieuwe Boteringestraat 61A, 9712 PJ Groningen,
-                the Netherlands
-                <br />
-                Email: {SUPPORT_EMAIL}
+                the Netherlands. Email: {SUPPORT_EMAIL}
               </p>
               <p>
                 The developer is the “controller” of the little personal data
@@ -169,13 +167,15 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>In short</h2>
-              <p>
+              <h2 className="lp-label lp-quiet">In short</h2>
+              <p className="lp-ink">
                 Hesya is a focus companion. You name what deserves your
                 attention, begin a session, and look back when it ends. Your
                 words and history stay on your own devices. When something has
                 to travel between your Mac and your iPhone through our server,
                 it travels encrypted so that only your devices can read it.
+              </p>
+              <p className="lp-ink">
                 Hesya has no accounts, no advertising and no tracking, it never
                 sells data or shares it for advertising, and it never learns
                 which apps you use.
@@ -183,12 +183,12 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>What stays on your devices</h2>
-              <p className="mb-4">
+              <h2 className="lp-label lp-quiet">What stays on your devices</h2>
+              <p>
                 Everything you write or choose is stored on your device, inside
                 the app:
               </p>
-              <ul className="list-disc space-y-3 ps-6">
+              <ul className="lp-plain">
                 <li>
                   <strong>Sessions and intents:</strong> what you wrote, the
                   first step and what may pull you away (if you added them),
@@ -212,34 +212,28 @@ export default function PrivacyPage() {
                   reminders and the apps you choose.
                 </li>
               </ul>
-              <p className="mt-4">
+              <p>
                 None of this is sent to us, and we run no server that stores
                 it. Your moods and notes are never sent to us in any form.
               </p>
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>What can leave your device</h2>
-              <div className="space-y-6">
-                {DATA_FLOWS.map((flow) => (
-                  <dl
-                    key={flow.What}
-                    className="min-w-0 space-y-4 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] p-6 [overflow-wrap:anywhere] sm:grid sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-4 sm:space-y-0"
-                  >
-                    {DATA_FLOW_FIELDS.map((field) => (
-                      <div key={field} className="sm:contents">
-                        <dt className={`${TYPE.uiMicroLabel} mb-1 text-[var(--color-silver-dim)] sm:mb-0 sm:pt-1`}>
-                          {field}
-                        </dt>
-                        <dd className={field === "What" ? "font-medium text-[var(--color-silver)]" : undefined}>
-                          {flow[field]}
-                        </dd>
+              <h2 className="lp-label lp-quiet">What can leave your device</h2>
+              {DATA_FLOWS.map((flow) => (
+                <div key={flow.What} className="lp-flow">
+                  <h3 className="lp-ink">{flow.What}</h3>
+                  <dl>
+                    {DATA_FLOW_FIELDS.filter((field) => field !== "What").map((field) => (
+                      <div key={field}>
+                        <dt className="lp-label lp-quiet">{field}</dt>
+                        <dd className="lp-meta lp-quiet">{flow[field]}</dd>
                       </div>
                     ))}
                   </dl>
-                ))}
-              </div>
-              <p className="mt-6">
+                </div>
+              ))}
+              <p>
                 <strong>Internet addresses.</strong> Like any internet service,
                 Cloudflare receives your device’s IP address when the app sends
                 one of the requests above. It uses the address only to deliver
@@ -248,20 +242,18 @@ export default function PrivacyPage() {
                 6(1)(f)). We have turned off request logging for our server,
                 and we do not store IP addresses.
               </p>
-              <div className={`${EMPHASIS_BOX} mt-6`}>
-                <p>
-                  <strong>The encrypted words.</strong> Your Mac encrypts the
+              <p>
+                <strong>The encrypted words.</strong> Your Mac encrypts the
                   session’s words with a key your iPhone created. The key
                   travels only between your own devices, through your private
                   iCloud or the local link between them. Neither we, Cloudflare
                   nor Apple can read the words. Your iPhone decrypts them to
                   show them on the card.
-                </p>
-              </div>
+              </p>
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Your iPhone and Mac together (optional)</h2>
+              <h2 className="lp-label lp-quiet">Your iPhone and Mac together (optional)</h2>
               <p>
                 If you pair the Hesya Mac app with your iPhone, the two devices
                 keep the same sessions, reflections, plans and shared settings.
@@ -274,7 +266,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>iCloud (optional)</h2>
+              <h2 className="lp-label lp-quiet">iCloud (optional)</h2>
               <p>
                 If you are signed in to iCloud, your sessions, reflections,
                 plans and the day’s line are also kept in{" "}
@@ -291,12 +283,12 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Screen Time (optional)</h2>
-              <p className="mb-4">
+              <h2 className="lp-label lp-quiet">Screen Time (optional)</h2>
+              <p>
                 Hesya uses Apple’s Screen Time frameworks only for the apps{" "}
                 <strong>you</strong> choose, and only for two things:
               </p>
-              <ol className="list-decimal space-y-3 ps-6">
+              <ol className="lp-plain">
                 <li>
                   <strong>Noticing drift during a session.</strong> iOS tells
                   Hesya when time in the apps you chose crosses a threshold, so
@@ -306,11 +298,11 @@ export default function PrivacyPage() {
                   <strong>Pausing before an app (the soft wall).</strong> While
                   a session runs, a plan is waiting, or the day has no line yet,
                   opening one of your chosen apps first shows a short Hesya
-                  screen. One tap — <em>Open [app]</em> — always lets you
+                  screen. One tap, <em>Open [app]</em>, always lets you
                   through.
                 </li>
               </ol>
-              <p className="mt-4">
+              <p>
                 Apple’s framework never tells Hesya which app you used, or
                 anything about your usage. To show the words{" "}
                 <em>Open [app]</em>, iOS gives the pause screen the app’s name;
@@ -319,12 +311,12 @@ export default function PrivacyPage() {
                 it, and you can change your chosen apps, or choose none, in
                 Settings.
               </p>
-              <p className="mt-4">
+              <p>
                 <strong>On the Mac</strong>, you can name{" "}
                 <em>apps that pull you away</em> in Settings. macOS tells Hesya
                 when any app comes to the front. Hesya compares it with your
-                list at that moment. It keeps your list, and — only while it is
-                running, and only for the current part of the day — which app
+                list at that moment. It keeps your list, and, only while it is
+                running and only for the current part of the day, which app
                 on your list you chose to open anyway, so it does not ask
                 twice. It keeps nothing about which other apps you use, and
                 sends nothing.
@@ -332,7 +324,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Crash reports</h2>
+              <h2 className="lp-label lp-quiet">Crash reports</h2>
               <p>
                 If you agreed to share diagnostics with app developers in your
                 device’s settings, Apple may pass us crash reports for Hesya,
@@ -342,7 +334,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Notifications</h2>
+              <h2 className="lp-label lp-quiet">Notifications</h2>
               <p>
                 Reminders for your plans are scheduled on your device. The
                 session’s Live Activity and Lock Screen card are updated on
@@ -352,8 +344,8 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>What Hesya does not do</h2>
-              <ul className="list-disc space-y-3 ps-6">
+              <h2 className="lp-label lp-quiet">What Hesya does not do</h2>
+              <ul className="lp-plain">
                 <li>
                   No third-party analytics, advertising or tracking code in the
                   app.
@@ -372,7 +364,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>The website</h2>
+              <h2 className="lp-label lp-quiet">The website</h2>
               <p>
                 This policy also covers hesya.app. The website is hosted on
                 Vercel and sets no cookies. To see how many people visit and
@@ -392,8 +384,8 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Who processes data for us, and where</h2>
-              <ul className="list-disc space-y-3 ps-6">
+              <h2 className="lp-label lp-quiet">Who processes data for us, and where</h2>
+              <ul className="lp-plain">
                 <li>
                   <strong>Cloudflare, Inc.</strong> runs our small server: it
                   counts the anonymous usage events and forwards the Live
@@ -419,7 +411,7 @@ export default function PrivacyPage() {
                   Area under its own terms.
                 </li>
               </ul>
-              <p className="mt-4">
+              <p>
                 Cloudflare, Apple and Vercel may process data outside the
                 European Economic Area, including in the United States. Those
                 transfers rely on the EU–US Data Privacy Framework (where the
@@ -429,15 +421,15 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Deleting your data</h2>
-              <ul className="list-disc space-y-3 ps-6">
+              <h2 className="lp-label lp-quiet">Deleting your data</h2>
+              <ul className="lp-plain">
                 <li>
                   <strong>Erase all history</strong> in Settings removes your
                   sessions, reflections, plans and cue history from the device,
                   from your private iCloud copy, and from your paired Mac when
-                  the devices next connect.
+                  the devices next connect. You can also delete a single session
+                  from the Journal.
                 </li>
-                <li>You can also delete a single session from the Journal.</li>
                 <li>
                   <strong>
                     Turn off <em>Share anonymous usage</em>
@@ -461,8 +453,8 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Your rights</h2>
-              <p className="mb-4">
+              <h2 className="lp-label lp-quiet">Your rights</h2>
+              <p>
                 Under the GDPR you have the right to access the personal data we
                 hold about you, to have it corrected or erased, to restrict or
                 object to its processing, and to data portability. Where
@@ -479,11 +471,11 @@ export default function PrivacyPage() {
               </p>
               <p>
                 You also have the right to complain to a data-protection
-                authority — where you live or work, or in the Netherlands,
+                authority, where you live or work, or in the Netherlands,
                 where Hesya is based: the Autoriteit Persoonsgegevens (
                 <a
                   href="https://autoriteitpersoonsgegevens.nl"
-                  className={TYPE.linkAccent}
+                  className="lp-inline-link"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -494,7 +486,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Children</h2>
+              <h2 className="lp-label lp-quiet">Children</h2>
               <p>
                 Hesya is designed for adults and teenagers. It is rated 4+ on
                 the App Store, and it does not knowingly collect personal
@@ -505,7 +497,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Changes</h2>
+              <h2 className="lp-label lp-quiet">Changes</h2>
               <p>
                 If this policy changes, the new version is published here with
                 a new date, and earlier versions stay available on request. If
@@ -515,14 +507,13 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section className="border-t border-[var(--border-subtle)] pt-8">
-              <h2 className={`${TYPE.editorialSection} mb-4`}>Contact</h2>
+            <section>
+              <h2 className="lp-label lp-quiet">Contact</h2>
               <p>Questions about privacy: {SUPPORT_EMAIL}</p>
             </section>
           </div>
-        </div>
-      </main>
-      <Footer />
+        </article>
+      </PageShell>
     </>
   );
 }
