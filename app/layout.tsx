@@ -3,6 +3,7 @@ import { Inter, Cormorant_Garamond, Newsreader, Jost } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import "./landing.css";
 import SmoothScroll from "../components/SmoothScroll";
 import JsonLd, { rootKnowledgeGraph } from "../components/JsonLd";
 

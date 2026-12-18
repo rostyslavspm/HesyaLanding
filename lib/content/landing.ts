@@ -5,6 +5,7 @@
 
 export const topBar = {
   home: "Hesya, back to the top",
+  homePage: "Hesya, home",
   practice: "The practice",
   questions: "Questions",
   download: "Download",
@@ -197,4 +198,11 @@ export const footer = {
     { label: "Support · support@hesya.app", href: "/support" },
   ],
   care: ["Made with care.", "© 2026 Hesya"],
+} as const;
+
+export const lost = {
+  label: "404",
+  title: "This page drifted.",
+  words: "The page you were looking for has moved, or never was.",
+  home: "Back to Hesya",
 } as const;

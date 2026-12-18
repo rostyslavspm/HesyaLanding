@@ -158,3 +158,37 @@ test("the skip link is the first stop and reaches the main content", async ({ pa
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
 });
+
+test("a missing page says so, with the status", async ({ page }) => {
+  const response = await page.goto("/nothing-here");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1, name: "This page drifted." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Back to Hesya/ })).toHaveAttribute("href", "/");
+});
+
+test("the manifesto is one essay under one heading, and the bar points home", async ({ page }) => {
+  await page.goto("/manifesto");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "On attention, agency, and presence." })
+  ).toBeVisible();
+  await expect(page.getByText("I will not replace self-trust with external control.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "The practice" }).first()).toHaveAttribute(
+    "href",
+    "/#practice"
+  );
+  await expect(page.getByRole("link", { name: "Questions" }).first()).toHaveAttribute(
+    "href",
+    "/#questions"
+  );
+});
+
+test("on a phone the page bar keeps only the wordmark and Download", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/nothing-here");
+  const bar = page.locator(".lp-bar");
+  await expect(bar.getByRole("link", { name: "Download" })).toBeVisible();
+  await expect(bar.getByRole("link", { name: "The practice" })).toBeHidden();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

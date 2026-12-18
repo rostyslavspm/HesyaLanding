@@ -1,31 +1,33 @@
+import Image from "next/image";
 import Link from "next/link";
-import MarketingChrome from "../components/MarketingChrome";
-import Footer from "../components/Footer";
-import { BTN, LAYOUT_CLASS, TYPE } from "@/lib/design-system";
+import PageShell from "@/components/landing/PageShell";
+import { lost } from "@/lib/content/landing";
 
 export default function NotFound() {
   return (
-    <>
-      <MarketingChrome variant="dark" />
-      <main
-        id="main"
-        className="flex min-h-[100dvh] flex-col items-center justify-center bg-[var(--color-abyss)] px-6 py-32 text-center text-[var(--color-silver)]"
-        aria-label="Page not found"
-      >
-        <div className={LAYOUT_CLASS.prose}>
-          <p className={TYPE.pageLabel}>404</p>
-          <h1 className={`${TYPE.editorialItalic} mt-4 text-[var(--color-silver)]`}>
-            This page drifted.
-          </h1>
-          <p className={`${TYPE.proseMuted} mt-4`}>
-            The page you&apos;re looking for doesn&apos;t exist, or has moved.
-          </p>
-          <Link href="/" className={`${BTN.ctaOutline} mt-10 inline-flex`}>
-            Back to Hesya
-          </Link>
+    <PageShell footer={false}>
+      <section className="lp-lost" data-bar="photo" aria-labelledby="lost-title">
+        <div className="lp-sending-place" aria-hidden="true">
+          <div>
+            <Image
+              src="/landing/spruce.webp"
+              alt=""
+              fill
+              preload
+              quality={82}
+              sizes="(max-aspect-ratio: 3/2) 180vh, 120vw"
+            />
+          </div>
         </div>
-      </main>
-      <Footer />
-    </>
+        <p className="lp-label lp-quiet">{lost.label}</p>
+        <h1 id="lost-title" className="lp-monument">
+          {lost.title}
+        </h1>
+        <p className="lp-words">{lost.words}</p>
+        <Link className="lp-label lp-arrow" href="/">
+          {lost.home} <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+    </PageShell>
   );
 }
