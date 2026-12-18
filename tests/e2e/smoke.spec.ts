@@ -296,3 +296,31 @@ test("practice pages hold at 320 px", async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("the press page offers five files that exist, is unlisted and not indexed", async ({ page, request }) => {
+  const response = await page.goto("/press");
+  expect(response?.status()).toBe(200);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: "Hesya, for the press." })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+  const hrefs = await page.locator(".lp-assets a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(hrefs).toHaveLength(5);
+  for (const href of hrefs) {
+    const file = await request.get(href!);
+    expect(file.status(), href!).toBe(200);
+    expect((await file.body()).length, href!).toBeGreaterThan(10_000);
+  }
+
+  await expect(page.getByRole("link", { name: "Download on the Mac App Store" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "support@hesya.app" }).first()).toHaveAttribute(
+    "href",
+    "mailto:support@hesya.app"
+  );
+
+  await page.goto("/");
+  await expect(page.locator('footer a[href="/press"]')).toHaveCount(0);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).not.toContain("/press");
+  expect(sitemap).toContain("/practice/return");
+});

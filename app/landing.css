@@ -1788,6 +1788,69 @@ li[data-current="true"] .lp-step-screens img {
   }
 }
 
+/* Press */
+.lp-press-section {
+  padding: 144px var(--page-margin);
+}
+
+.lp-press-section > * + * {
+  margin-block-start: 24px;
+}
+
+.lp-assets {
+  display: grid;
+  gap: 39px;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-assets li {
+  display: grid;
+  grid-template-columns: 648px 380px 1fr;
+  align-items: center;
+}
+
+.lp-assets-name {
+  font: 400 21px/33px var(--font-spectral), Georgia, serif;
+  color: var(--color-ink-primary);
+}
+
+.lp-assets .lp-arrow {
+  justify-self: end;
+}
+
+.lp-press-section > .lp-assets-name {
+  display: block;
+  width: fit-content;
+}
+
+.lp-press-section > .lp-assets-name + p {
+  margin-block-start: 24px;
+}
+
+.lp-press-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+@media (max-width: 1099px) {
+  .lp-assets li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+  }
+
+  .lp-assets li > .lp-meta:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .lp-assets .lp-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
 /* ─── Skip link ──────────────────────────────────────── */
 body:has(.landing) .skip-link:focus {
   top: 24px;
