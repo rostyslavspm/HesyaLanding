@@ -1640,6 +1640,154 @@ li[data-current="true"] .lp-step-screens img {
   }
 }
 
+/* The practice, and one step of it */
+.lp-block {
+  padding: 144px var(--page-margin);
+  scroll-margin-block-start: var(--bar-height);
+}
+
+.lp-blockname {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font: 400 34px/44px var(--font-spectral), Georgia, serif;
+  color: var(--color-ink-primary);
+}
+
+.lp-blockname .lp-label {
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-block > .lp-statement {
+  margin-block-start: 24px;
+}
+
+.lp-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 360px));
+  gap: 24px 72px;
+  margin-block-start: 48px;
+  align-items: start;
+}
+
+.lp-stepsection > .lp-columns {
+  margin-block-start: 24px;
+}
+
+.landing .lp-colhead {
+  font: 400 21px/33px var(--font-spectral), Georgia, serif;
+  letter-spacing: 0;
+  color: var(--color-ink-primary);
+}
+
+.lp-colhead + p {
+  margin-block-start: 15px;
+}
+
+.lp-sources {
+  max-width: 640px;
+  margin-block-start: 48px;
+}
+
+.lp-blocklink {
+  margin-block-start: 24px;
+}
+
+.lp-stephero {
+  position: relative;
+  min-height: 900px;
+  padding: 144px var(--page-margin);
+}
+
+.lp-stephero-text {
+  max-width: 580px;
+}
+
+.lp-stephero-text > .lp-statement {
+  margin-block-start: 24px;
+}
+
+.lp-stephero-text > .lp-body {
+  margin-block-start: 24px;
+  max-width: 560px;
+}
+
+.lp-stephero-screens {
+  position: absolute;
+  top: 144px;
+  inset-inline-start: calc(50% + 12px);
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.lp-stephero-screens .lp-screen-mac {
+  width: 300px;
+  height: auto;
+}
+
+.lp-stephero-screens .lp-screen-phone {
+  width: 298px;
+  height: auto;
+}
+
+.lp-stepsection {
+  padding: 144px var(--page-margin);
+}
+
+.lp-stepsection > * + * {
+  margin-block-start: 24px;
+}
+
+.lp-stepsection > .lp-columns {
+  margin-block-start: 24px;
+}
+
+.lp-stepsection > .lp-stepnote {
+  max-width: 640px;
+  margin-block-start: 48px;
+}
+
+.lp-stepsection > blockquote {
+  max-width: 640px;
+}
+
+.landing .lp-nextlink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--color-ink-primary);
+  text-decoration: underline transparent;
+  text-underline-offset: 8px;
+  transition: text-decoration-color var(--duration-touch);
+}
+
+.landing .lp-nextlink:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 1099px) {
+  .lp-columns {
+    grid-template-columns: minmax(0, 560px);
+    gap: 32px;
+  }
+
+  .lp-stephero {
+    min-height: 0;
+  }
+
+  .lp-stephero-screens {
+    position: static;
+    margin-block-start: 72px;
+    gap: 12px;
+  }
+
+  .lp-stephero-screens .lp-screen-mac,
+  .lp-stephero-screens .lp-screen-phone {
+    width: min(298px, calc((100vw - 2 * var(--page-margin) - 12px) / 2));
+  }
+}
+
 /* ─── Skip link ──────────────────────────────────────── */
 body:has(.landing) .skip-link:focus {
   top: 24px;

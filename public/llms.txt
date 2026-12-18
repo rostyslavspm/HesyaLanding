@@ -31,6 +31,7 @@ Unlike traditional screen time blockers (e.g., Opal, One Sec, Freedom, Forest) t
 - **Website**: [hesya.app](https://hesya.app)
 - **Full LLM Context**: [hesya.app/llms-full.txt](https://hesya.app/llms-full.txt)
 - **App Store**: [Hesya on the App Store](https://apps.apple.com/app/hesya/id6744040718)
+- **The practice, and the research behind it**: [hesya.app/practice](https://hesya.app/practice) (Declare, Focus, Return and Reflect each have a page under /practice/)
 - **Manifesto**: [hesya.app/manifesto](https://hesya.app/manifesto)
 - **Support & FAQ**: [hesya.app/support](https://hesya.app/support)
 - **Privacy Policy**: [hesya.app/privacy](https://hesya.app/privacy)
