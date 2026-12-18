@@ -9,7 +9,7 @@ export default function WhereToBegin() {
   const [first, second] = whereToBegin.statement;
 
   return (
-    <section ref={ref} className="lp-where" aria-labelledby="where-title">
+    <section ref={ref} className="lp-where lp-wash lp-grain" aria-labelledby="where-title">
       <p className="lp-label lp-quiet lp-disclose">{whereToBegin.label}</p>
       <h2 id="where-title" className="lp-statement lp-disclose lp-group-2">
         <span>{first}</span> <span>{second}</span>

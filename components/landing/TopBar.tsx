@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { topBar } from "@/lib/content/landing";
-import { URLS } from "@/lib/design-system";
+import DownloadPanel from "./DownloadPanel";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
 import { RECEDE_AT } from "./recede";
 
@@ -95,9 +95,7 @@ export default function TopBar() {
               </li>
             ))}
           </ul>
-          <a className="lp-pill lp-label" href={URLS.appStore}>
-            {topBar.download}
-          </a>
+          <DownloadPanel />
         </div>
       </nav>
     </header>

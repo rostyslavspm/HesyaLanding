@@ -174,7 +174,7 @@ export default function MobileMenu({ open, onClose, triggerRef }: MobileMenuProp
           aria-label="Mobile navigation"
         >
           {[
-            { href: "/#features", label: "Features" },
+            { href: "/#practice", label: "The practice" },
             { href: "/manifesto", label: "Philosophy" },
             { href: "/support", label: "Support" },
             { href: "/privacy", label: "Privacy" },

@@ -9,7 +9,7 @@ export default function Journal() {
   const { today, ahead } = journal;
 
   return (
-    <section ref={ref} className="lp-journal" aria-labelledby="journal-title">
+    <section ref={ref} className="lp-journal lp-wash lp-grain" aria-labelledby="journal-title">
       <p className="lp-label lp-quiet lp-disclose">{journal.label}</p>
       <h2 id="journal-title" className="lp-statement lp-disclose lp-group-2">
         {journal.statement}

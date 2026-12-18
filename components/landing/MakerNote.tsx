@@ -9,7 +9,7 @@ export default function MakerNote() {
   const ref = useDisclosure<HTMLElement>();
 
   return (
-    <section ref={ref} className="lp-maker" aria-labelledby="maker-title">
+    <section ref={ref} className="lp-maker lp-wash lp-grain" aria-labelledby="maker-title">
       <h2 id="maker-title" className="lp-label lp-quiet lp-disclose">
         {maker.label}
       </h2>

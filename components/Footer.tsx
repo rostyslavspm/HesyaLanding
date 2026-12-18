@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SECTIONS } from "@/lib/design-system";
 
 const FOOTER_LINKS = [
-  { href: "/#features", label: "Features" },
+  { href: "/#practice", label: "The practice" },
   { href: "/manifesto", label: "Manifesto" },
   { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },

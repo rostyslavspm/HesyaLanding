@@ -232,6 +232,178 @@ body.noise-overlay:has(.landing)::after {
   text-decoration-color: currentColor;
 }
 
+/* ─── Grain and light washes ─────────────────────────────
+ * Both sit behind the words (z-index -1 inside .landing's own stacking
+ * context). Grain is static white noise over the ground only, never over a
+ * photograph. A wash is a radial light that is zero at the edges of its view.
+ */
+.landing {
+  isolation: isolate;
+}
+
+.lp-grain::before,
+.lp-wash::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lp-grain {
+  position: relative;
+}
+
+.lp-grain::before {
+  inset: 0;
+  background: url("/landing/grain.png") 0 0 / 240px 240px;
+  mix-blend-mode: soft-light;
+  opacity: 0.045;
+}
+
+.lp-wash {
+  position: relative;
+  /* Positions are the share of the view; --wash-a is the strongest alpha. */
+  --wash-x: 50%;
+  --wash-y: 50%;
+  --wash-rx: 35%;
+  --wash-ry: 30%;
+  --wash-a: 0.06;
+  --wash-c: var(--color-light-arrival);
+}
+
+.lp-wash::after {
+  inset: 0;
+  background: radial-gradient(
+    ellipse var(--wash-rx) var(--wash-ry) at var(--wash-x) var(--wash-y),
+    color-mix(in srgb, var(--wash-c) calc(var(--wash-a) * 100%), transparent) 0%,
+    color-mix(in srgb, var(--wash-c) calc(var(--wash-a) * 40%), transparent) 55%,
+    transparent 100%
+  );
+}
+
+.lp-where,
+.lp-practice-stage,
+.lp-journal,
+.lp-everywhere,
+.lp-questions,
+.lp-maker {
+  position: relative;
+}
+
+/* Where the washes sit, from the frames. */
+.lp-where {
+  --wash-c: var(--color-light-arrival);
+  --wash-x: 14%;
+  --wash-rx: 40%;
+  --wash-ry: 33%;
+  --wash-a: 0.06;
+}
+.lp-practice-stage {
+  --wash-c: var(--color-light-screen);
+  --wash-x: 80%;
+  --wash-rx: 29%;
+  --wash-ry: 33%;
+  --wash-a: 0.075;
+}
+.lp-journal {
+  --wash-c: var(--color-light-ferns);
+  --wash-x: 30%;
+  --wash-y: 45%;
+  --wash-rx: 36%;
+  --wash-ry: 30%;
+  --wash-a: 0.12;
+}
+.lp-everywhere {
+  --wash-c: var(--color-light-beam);
+  --wash-x: 70%;
+  --wash-y: 60%;
+  --wash-rx: 30%;
+  --wash-ry: 28%;
+  --wash-a: 0.05;
+}
+.lp-questions {
+  --wash-c: var(--color-light-beam);
+  --wash-x: 75%;
+  --wash-y: 40%;
+  --wash-rx: 30%;
+  --wash-ry: 28%;
+  --wash-a: 0.05;
+}
+.lp-maker {
+  --wash-c: var(--color-light-spruce);
+  --wash-x: 55%;
+  --wash-y: 55%;
+  --wash-rx: 32%;
+  --wash-ry: 30%;
+  --wash-a: 0.08;
+}
+
+/* ─── Download panel ─────────────────────────────────── */
+.landing .lp-download {
+  margin: 0;
+  position: fixed;
+  inset: 92px var(--page-margin) auto auto;
+  width: 320px;
+  max-width: calc(100vw - 2 * var(--page-margin));
+  padding: 0;
+  border: 1px solid var(--color-line-outline);
+  border-radius: 22px;
+  background: #05171b;
+  color: var(--color-ink-primary);
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+
+.landing .lp-download::backdrop {
+  background: transparent;
+}
+
+.landing .lp-download[open] {
+  animation: lp-panel var(--duration-touch) var(--ease-settle);
+}
+
+@keyframes lp-panel {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.lp-download-body {
+  display: grid;
+  justify-items: start;
+  padding: 24px;
+}
+
+.landing .lp-download-title {
+  font: 400 21px/33px var(--font-spectral), serif;
+  margin: 0;
+}
+
+.lp-qr {
+  margin-block-start: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-ink-primary);
+  line-height: 0;
+}
+
+.lp-qr img {
+  display: block;
+  width: 176px;
+  height: 176px;
+}
+
+.landing .lp-download-line {
+  margin: 16px 0 16px;
+  font: 400 15px/24px var(--font-geist), sans-serif;
+  color: var(--color-ink-secondary);
+}
+
+html:has(dialog.lp-download[open]) {
+  overflow: hidden;
+}
+
 /* ─── The place: Arrival and Mark ────────────────────── */
 .lp-place {
   display: grid;
@@ -1148,4 +1320,22 @@ li[data-current="true"] .lp-step-screens img {
   .lp-beam {
     width: 100vw;
   }
+}
+
+/* ─── Skip link ──────────────────────────────────────── */
+body:has(.landing) .skip-link:focus {
+  top: 24px;
+  inset-inline-start: var(--page-margin);
+  z-index: 30;
+  padding: 0 23px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-ink-primary);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-primary);
+  font: 400 15px/24px var(--font-geist), sans-serif;
+  outline: 3px solid var(--color-ink-primary);
+  outline-offset: 1.5px;
 }

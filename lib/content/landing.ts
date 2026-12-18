@@ -10,6 +10,12 @@ export const topBar = {
   download: "Download",
 } as const;
 
+export const downloadPanel = {
+  title: "Get Hesya on your iPhone",
+  qr: "QR code for Hesya in the App Store",
+  point: "Point your iPhone camera here.",
+} as const;
+
 export const arrival = {
   monument: ["Choose to live", "with intention."],
   benefit:

@@ -8,5 +8,3 @@ export function subscribeReducedMotion(onStoreChange: () => void): () => void {
   mediaQuery.addEventListener("change", onStoreChange);
   return () => mediaQuery.removeEventListener("change", onStoreChange);
 }
-
-export { scrollToAnchor } from "./scroll";
