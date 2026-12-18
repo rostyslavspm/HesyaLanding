@@ -72,7 +72,7 @@ export const rootKnowledgeGraph = {
       "@type": ["SoftwareApplication", "MobileApplication"],
       "@id": APP_ID,
       name: "Hesya",
-      operatingSystem: "iOS 17.0 or later",
+      operatingSystem: "iOS 26.0 or later, macOS 26.0 or later",
       applicationCategory: "LifestyleApplication",
       applicationSubCategory: "Mindful Focus & Productivity",
       downloadUrl: "https://apps.apple.com/app/hesya/id6744040718",

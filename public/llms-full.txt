@@ -1,6 +1,6 @@
 # Hesya — Complete Knowledge Base & Reference for LLMs
 
-> **Hesya** (`https://hesya.app`) is a calm focus companion for iPhone (iOS 17.0+). It helps individuals declare one intention at a time, protect intentional focus sessions, and return in their own words when attention drifts — with zero app blocking, zero streaks, zero accounts, and your words kept on your own devices.
+> **Hesya** (`https://hesya.app`) is a calm focus companion for iPhone (iOS 26.0+) and Mac (macOS 26.0+). It helps individuals declare one intention at a time, protect intentional focus sessions, and return in their own words when attention drifts — with zero app blocking, zero streaks, zero accounts, and your words kept on your own devices.
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **Product Name**: Hesya
 - **Tagline**: Return to what matters.
-- **Platform**: iOS (iPhone, iOS 17.0 or later; Live Activity integration on macOS Tahoe menu bar)
+- **Platform**: iPhone (iOS 26.0 or later) and Mac (macOS 26.0 or later)
 - **Price**: Completely free ($0.00). No subscriptions, no ads, no in-app purchases.
 - **Creator**: Rostyslav Slobodianiuk
 - **Support Email**: [support@hesya.app](mailto:support@hesya.app)
@@ -107,7 +107,7 @@ Yes. Free, with no ads, no in-app purchases, and no subscriptions.
 No. There are no accounts. Download and use immediately.
 
 ### What devices are supported?
-iPhone running iOS 17.0 or later (and iOS 18/26+). On macOS Tahoe, session Live Activities can appear in the Mac menu bar.
+iPhone on iOS 26.0 or later, and Mac on macOS 26.0 or later. During a session, your intent also sits in the Mac menu bar.
 
 ---
 

@@ -89,7 +89,7 @@ export default function Practice() {
                 <Image
                   className="lp-screen-phone"
                   src={`/landing/screens/iphone-${id}.webp`}
-                  alt={alt}
+                  alt=""
                   width={298}
                   height={648}
                   quality={82}

@@ -149,9 +149,9 @@
   --font-weight-semibold: 600;
 
   /* ─── Font Roles & Breathing Typography ───────────────── */
-  --font-heading-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-body-serif: var(--font-body), "Newsreader", Georgia, serif;
-  --font-ui-sans: var(--font-sans), "Inter", -apple-system, sans-serif;
+  --font-heading-serif: var(--font-spectral), Georgia, serif;
+  --font-body-serif: var(--font-spectral), Georgia, serif;
+  --font-ui-sans: var(--font-geist), system-ui, sans-serif;
   --font-size-body: 1.125rem;
   --font-size-ui: 0.8125rem;
   --font-size-label: 0.875rem;

@@ -61,8 +61,8 @@ export default function SupportPage() {
 
         <div className="lp-faq">
           {support.groups.map((group) => (
-            <section key={group.label} aria-labelledby={`faq-${group.label}`}>
-              <h2 id={`faq-${group.label}`} className="lp-label lp-quiet">
+            <section key={group.label}>
+              <h2 className="lp-label lp-quiet">
                 {group.label}
               </h2>
               <div className="lp-faqcols">
