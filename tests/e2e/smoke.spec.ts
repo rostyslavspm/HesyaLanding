@@ -192,3 +192,36 @@ test("on a phone the page bar keeps only the wordmark and Download", async ({ pa
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("support lists every answer open under five groups and keeps the FAQ data", async ({ page }) => {
+  await page.goto("/support");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: "Questions, and their answers." })).toBeVisible();
+  for (const group of ["Getting started", "Privacy and permissions", "Using Hesya", "Troubleshooting", "General"]) {
+    await expect(page.getByRole("heading", { level: 2, name: group })).toBeVisible();
+  }
+  // No accordion: an answer is readable without opening anything.
+  await expect(page.getByText("No, it’s optional. Sessions, the breathing pause")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Email support/ })).toHaveAttribute(
+    "href",
+    "mailto:support@hesya.app"
+  );
+  const faq = await page.evaluate(() =>
+    [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((script) => script.textContent ?? "")
+      .some((json) => json.includes("FAQPage"))
+  );
+  expect(faq).toBe(true);
+});
+
+test("privacy keeps its words, shows the flows and has no sideways scroll on a phone", async ({ page }) => {
+  await page.goto("/privacy");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByText("Last updated November 16, 2026")).toBeVisible();
+  await expect(page.getByText("Anonymous usage counts", { exact: true })).toBeVisible();
+  await expect(page.getByText("Cloudflare, our processor")).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.reload();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
