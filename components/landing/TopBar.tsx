@@ -37,7 +37,8 @@ function subscribeClock(onChange: () => void) {
  * Pinned and transparent. It never hides or fades while scrolling; page
  * content passes under it and only its tone changes with what is behind.
  */
-export default function TopBar() {
+export default function TopBar({ variant = "landing" }: { variant?: "landing" | "page" }) {
+  const onPage = variant === "page";
   const clock = useSyncExternalStore(subscribeClock, readClock, () => "");
   const [tone, setTone] = useState<"photo" | "dimmed" | "ground">("photo");
   const [atArrival, setAtArrival] = useState(true);
@@ -60,6 +61,7 @@ export default function TopBar() {
       (element) => covers(element, probe)
     );
     setTone((behind?.getAttribute("data-bar") as typeof tone) ?? "ground");
+    if (onPage) return;
     setAtArrival(window.scrollY <= window.innerHeight * RECEDE_AT);
     setCurrent(
       SECTIONS.find((id) =>
@@ -72,22 +74,27 @@ export default function TopBar() {
     <header
       className="lp-bar"
       data-tone={tone}
-      data-arrival={atArrival}
+      data-arrival={onPage ? false : atArrival}
+      data-variant={variant}
     >
       <nav aria-label="Primary">
-        <a className="lp-wordmark lp-arrive lp-arrive-bar" href="#main" aria-label={topBar.home}>
+        <a
+          className={onPage ? "lp-wordmark" : "lp-wordmark lp-arrive lp-arrive-bar"}
+          href={onPage ? "/" : "#main"}
+          aria-label={onPage ? topBar.homePage : topBar.home}
+        >
           <Image src="/landing/wordmark.svg" alt="" width={92} height={61} />
         </a>
-        <p className="lp-clock lp-label lp-arrive lp-arrive-bar-late">
+        <p className={onPage ? "lp-clock lp-label" : "lp-clock lp-label lp-arrive lp-arrive-bar-late"}>
           <time>{clock}</time>
         </p>
-        <div className="lp-links lp-arrive lp-arrive-bar-late">
+        <div className={onPage ? "lp-links" : "lp-links lp-arrive lp-arrive-bar-late"}>
           <ul>
             {SECTIONS.map((id) => (
               <li key={id}>
                 <a
                   className="lp-link lp-label"
-                  href={`#${id}`}
+                  href={onPage ? `/#${id}` : `#${id}`}
                   aria-current={current === id ? "location" : undefined}
                 >
                   {topBar[id]}

@@ -1322,6 +1322,167 @@ li[data-current="true"] .lp-step-screens img {
   }
 }
 
+/* ─── Pages (manifesto, 404 and the rest) ────────────── */
+.lp-page {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* A light placed on the page, as in the frames: --x --y --w --h in px. */
+.lp-wash-at {
+  position: absolute;
+  z-index: -1;
+  inset: var(--y) auto auto var(--x);
+  width: var(--w);
+  height: var(--h);
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-light-beam) 5%, transparent) 0%,
+    color-mix(in srgb, var(--color-light-beam) 2%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.lp-pagehead {
+  padding: 144px var(--page-margin) 144px;
+}
+
+.lp-pagehead > .lp-statement {
+  max-width: 1100px;
+  margin-block-start: 24px;
+}
+
+.landing .lp-words-quiet {
+  max-width: 640px;
+  text-wrap: wrap;
+  margin-block-start: 24px;
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 21px;
+  line-height: 33px;
+  color: var(--color-ink-secondary);
+}
+
+/* Spectral Light 34/44, the statements inside an essay. */
+.landing .lp-pull {
+  max-width: 640px;
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 44px;
+  letter-spacing: -0.01em;
+}
+
+.lp-essay {
+  padding-inline: var(--page-margin);
+}
+
+.lp-essay > * {
+  max-width: 640px;
+  text-wrap: wrap;
+}
+
+.lp-essay > * + * {
+  margin-block-start: 24px;
+}
+
+.lp-essay > .lp-pull {
+  margin-block: 72px;
+}
+
+.lp-essay > .lp-pull + * {
+  margin-block-start: 0;
+}
+
+.lp-essay > .lp-label {
+  margin-block-start: 96px;
+}
+
+.lp-essay > p:not(.lp-label, .lp-pull) {
+  font-family: var(--font-spectral), Georgia, serif;
+  font-size: 21px;
+  line-height: 33px;
+  color: var(--color-ink-secondary);
+}
+
+/* The four refusals, and other lines the essay holds at full strength. */
+.lp-essay > p.lp-strong {
+  color: var(--color-ink-primary);
+}
+
+.lp-essay > p.lp-apart {
+  margin-block-start: 96px;
+}
+
+.lp-essay > .lp-label + p {
+  margin-block-start: 24px;
+}
+
+.lp-essay-last {
+  padding: 288px var(--page-margin) 144px;
+}
+
+.lp-closing {
+  max-width: 1000px;
+}
+
+.lp-closing + .lp-meta {
+  margin-block-start: 24px;
+}
+
+.lp-lines {
+  white-space: pre-line;
+}
+
+/* 404 */
+.lp-lost {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding: var(--bar-height) var(--page-margin) 76px;
+  overflow: hidden;
+}
+
+.lp-lost > :not(.lp-sending-place) {
+  position: relative;
+}
+
+.lp-lost .lp-monument {
+  margin-block-start: 24px;
+}
+
+.lp-lost .lp-words {
+  margin-block-start: 48px;
+}
+
+.lp-lost .lp-arrow {
+  margin-block-start: 36px;
+}
+
+.landing .lp-arrow {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--color-ink-primary);
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--duration-touch);
+}
+
+.landing .lp-arrow:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* On a phone the bar keeps the wordmark and the Download pill. */
+@media (max-width: 599px) {
+  .lp-bar[data-variant="page"] .lp-clock,
+  .lp-bar[data-variant="page"] .lp-links ul {
+    display: none;
+  }
+}
+
 /* ─── Skip link ──────────────────────────────────────── */
 body:has(.landing) .skip-link:focus {
   top: 24px;

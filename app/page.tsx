@@ -14,7 +14,6 @@ import Silence from "@/components/landing/Silence";
 import TopBar from "@/components/landing/TopBar";
 import WhereToBegin from "@/components/landing/WhereToBegin";
 import { geist, spectral } from "@/components/landing/fonts";
-import "./landing.css";
 
 export const metadata: Metadata = {
   title: "Hesya — Mindful Focus & Intention Tracker for iPhone",
