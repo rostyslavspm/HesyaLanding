@@ -19,6 +19,7 @@ export default function Arrival() {
       </p>
       <div className="lp-arrival-actions lp-arrive lp-arrive-3">
         <AppStoreBadge />
+        <AppStoreBadge store="mac" />
         <p className="lp-label lp-quiet">{arrival.note}</p>
       </div>
     </section>

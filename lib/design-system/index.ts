@@ -9,6 +9,7 @@ export const LAYOUT = {
 
 export const URLS = {
   appStore: "https://apps.apple.com/us/app/hesya/id6759712299",
+  macAppStore: "https://apps.apple.com/nl/app/hesya/id6759712299?l=en-GB",
 } as const;
 
 /** Marketing section background classes — pair with section-pad* utilities */

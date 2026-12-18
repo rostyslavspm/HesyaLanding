@@ -56,6 +56,8 @@ export default function DownloadPanel() {
           </div>
           <p className="lp-download-line">{downloadPanel.point}</p>
           <AppStoreBadge compact />
+          <p className="lp-download-line lp-download-mac">{downloadPanel.mac}</p>
+          <AppStoreBadge compact store="mac" />
         </div>
       </dialog>
     </>

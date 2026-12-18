@@ -137,6 +137,11 @@ test("the Download pill opens a panel with the QR code, Escape closes it and foc
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("img", { name: /QR code/ })).toBeVisible();
   await expect(panel.getByText("Point your iPhone camera here.")).toBeVisible();
+  await expect(panel.getByText("Or get Hesya for this Mac")).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Download on the Mac App Store" })).toHaveAttribute(
+    "href",
+    /apps\.apple\.com\/nl\/app\/hesya\/id6759712299/
+  );
 
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
@@ -224,4 +229,11 @@ test("privacy keeps its words, shows the flows and has no sideways scroll on a p
   await page.reload();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("the landing offers both stores and no longer says the Mac app is coming", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Free · iPhone and Mac")).toBeVisible();
+  await expect(page.getByText(/coming soon/i)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Download on the Mac App Store" })).toHaveCount(2);
 });

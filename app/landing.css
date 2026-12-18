@@ -394,6 +394,10 @@ body.noise-overlay:has(.landing)::after {
   height: 176px;
 }
 
+.landing .lp-download-line.lp-download-mac {
+  margin-block: 16px;
+}
+
 .landing .lp-download-line {
   margin: 16px 0 16px;
   font: 400 15px/24px var(--font-geist), sans-serif;

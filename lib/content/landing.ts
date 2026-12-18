@@ -15,14 +15,16 @@ export const downloadPanel = {
   title: "Get Hesya on your iPhone",
   qr: "QR code for Hesya in the App Store",
   point: "Point your iPhone camera here.",
+  mac: "Or get Hesya for this Mac",
 } as const;
 
 export const arrival = {
   monument: ["Choose to live", "with intention."],
   benefit:
     "Hesya helps you restore your attention and focus with a daily practice.",
-  note: "Free · Mac app coming soon",
+  note: "Free · iPhone and Mac",
   badge: "Download on the App Store",
+  macBadge: "Download on the Mac App Store",
 } as const;
 
 export const mark = {
@@ -186,8 +188,6 @@ export const maker = {
 export const sending = {
   monument: ["Go well.", "Your day is waiting for you."],
   words: "Tomorrow begins with a minute of your own.",
-  note: "Free · No account needed",
-  mac: "Mac app coming soon",
 } as const;
 
 export const footer = {

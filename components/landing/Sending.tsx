@@ -33,10 +33,9 @@ export default function Sending() {
         <span>{first}</span> <span>{second}</span>
       </h2>
       <p className="lp-words lp-write lp-group-2">{sending.words}</p>
-      <p className="lp-meta lp-quiet lp-disclose lp-group-3">{sending.note}</p>
       <div className="lp-sending-actions lp-disclose lp-group-3">
         <AppStoreBadge />
-        <p className="lp-label lp-quiet">{sending.mac}</p>
+        <AppStoreBadge store="mac" />
       </div>
     </section>
   );
